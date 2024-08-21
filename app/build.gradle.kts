@@ -87,6 +87,11 @@ dependencies {
     //android splash api
     implementation("androidx.core:core-splashscreen:1.0.1")
 
+    //gif
+    implementation ("pl.droidsonroids.gif:android-gif-drawable:1.2.17")
+
+
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
