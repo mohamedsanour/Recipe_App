@@ -14,6 +14,7 @@
     <item android:title="Category"
         android:icon="@drawable/baseline_category_24"
         android:id="@+id/categoryFragment"
+
         />
     <item android:title="Setting"
         android:icon="@drawable/baseline_settings_24"
