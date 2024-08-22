@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.projects.android8.myApp.data.source.remote.model.Category
 import com.projects.android8.myApp.data.source.remote.model.CategoryList
 import com.projects.android8.myApp.data.source.remote.model.Meal
@@ -11,6 +12,9 @@ import com.projects.android8.myApp.data.source.remote.model.MealList
 import com.projects.android8.myApp.data.source.remote.model.MealsByCategory
 import com.projects.android8.myApp.data.source.remote.model.MealsByCategoryList
 import com.projects.android8.myApp.data.source.remote.network.RetrofitModule
+import com.projects.recipeapp.data.repository.MainRepository
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -20,23 +24,17 @@ class HomeViewModel() : ViewModel() {
     private var popularItemsLiveData = MutableLiveData<List<MealsByCategory>>()
     private var categoriesLiveData = MutableLiveData<List<Category>>()
     private var searchMealsLiveData = MutableLiveData<List<Meal>>()
+    private val repository = MainRepository()
+    private val _recipes = MutableLiveData<ArrayList<MealList>>()
+    val recipes : LiveData<ArrayList<MealList>> = _recipes
 
     fun getRandomMeal(){
-        RetrofitModule.apiService.getRandomMeal().enqueue(object  : Callback<MealList> {
-            override fun onResponse(call: Call<MealList>, response: Response<MealList>) {
-                if (response.body() != null){
-                    val randomMeal : Meal = response.body()!!.meals[0]
-                    randomMealLiveData.value = randomMeal
-                }else{
-                    return
-                }
-            }
-
-            override fun onFailure(call: Call<MealList>, t: Throwable) {
-                Log.d("HomeFragment", t.message.toString())
-            }
-        })
+        viewModelScope.launch (Dispatchers.IO){
+            val recipes = repository.getRecipe()
+            _recipes.postValue(recipes)
+        }
     }
+
 
     fun getPopularItems(){
         RetrofitModule.apiService.getPopularItems("SeaFood").enqueue(object :
@@ -52,6 +50,7 @@ class HomeViewModel() : ViewModel() {
             }
         })
     }
+
     fun observeSearchMealsLiveData() : LiveData<List<Meal>> = searchMealsLiveData
 
     fun getCategories(){
