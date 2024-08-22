@@ -1,0 +1,17 @@
+package com.projects.recipeapp.data.source.local
+
+import androidx.lifecycle.LiveData
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+
+interface UserDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertUser(user: UserEntity)
+
+    @Query("SELECT * FROM user_data ORDER BY id DESC")
+    fun getAllUsers(): LiveData<List<UserEntity>>
+
+    @Query("SELECT * FROM user_data WHERE user_email LIKE :userEmail AND user_password LIKE :userPassword")
+    suspend fun getUser(userEmail: String, userPassword: String): UserEntity?
+}

@@ -24,5 +24,8 @@ interface ApiServices {
 
     @GET("categories.php")
     fun getCategories() : Call<CategoryList>
-
+    interface ApiServices {
+        @GET("random.php")
+        fun getRandomMeal(): Call<MealList>
+    }
 }

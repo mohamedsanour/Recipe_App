@@ -1,4 +1,4 @@
-package com.projects.recipeapp.favourite
+package com.projects.recipeapp.details_and_favourite
 
 
 import android.view.LayoutInflater

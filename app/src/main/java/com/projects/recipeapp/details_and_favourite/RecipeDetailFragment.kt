@@ -1,4 +1,4 @@
-package com.projects.recipeapp.details
+package com.projects.recipeapp.details_and_favourite
 
 import android.content.Intent
 import android.net.Uri
