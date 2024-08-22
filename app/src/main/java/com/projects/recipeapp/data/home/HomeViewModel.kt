@@ -21,12 +21,12 @@ import retrofit2.Response
 
 class HomeViewModel() : ViewModel() {
     private var randomMealLiveData = MutableLiveData<Meal>()
-    private var popularItemsLiveData = MutableLiveData<List<MealsByCategory>>()
-    private var categoriesLiveData = MutableLiveData<List<Category>>()
+    private var popularItemsLiveData = MutableLiveData<MealsByCategory>()
+    private var categoriesLiveData = MutableLiveData<Category>()
     private var searchMealsLiveData = MutableLiveData<List<Meal>>()
     private val repository = MainRepository()
-    private val _recipes = MutableLiveData<ArrayList<MealList>>()
-    val recipes : LiveData<ArrayList<MealList>> = _recipes
+    private val _recipes = MutableLiveData<MealList>()
+    val recipes : LiveData<MealList> = _recipes
 
     fun getRandomMeal(){
         viewModelScope.launch (Dispatchers.IO){
@@ -37,44 +37,28 @@ class HomeViewModel() : ViewModel() {
 
 
     fun getPopularItems(){
-        RetrofitModule.apiService.getPopularItems("SeaFood").enqueue(object :
-            Callback<MealsByCategoryList> {
-            override fun onResponse(call: Call<MealsByCategoryList>, response: Response<MealsByCategoryList>) {
-                if (response.body() !=null){
-                    popularItemsLiveData.value = response.body()!!.meals
-                }
-            }
-
-            override fun onFailure(call: Call<MealsByCategoryList>, t: Throwable) {
-                Log.d("HomeFragment", t.message.toString())
-            }
-        })
+        viewModelScope.launch (Dispatchers.IO){
+            val recipes = repository.getPopularItems("SeaFood")
+            popularItemsLiveData.postValue(recipes)
+        }
     }
 
     fun observeSearchMealsLiveData() : LiveData<List<Meal>> = searchMealsLiveData
 
     fun getCategories(){
-        RetrofitModule.apiService.getCategories().enqueue(object  : Callback<CategoryList> {
-            override fun onResponse(call: Call<CategoryList>, response: Response<CategoryList>) {
-                response.body()?.let { categoryList ->
-                    categoriesLiveData.postValue(categoryList.categories)
-                }
-            }
-
-            override fun onFailure(call: Call<CategoryList>, t: Throwable) {
-                Log.e("HomeViewModel", t.message.toString() )
-            }
-
-        })
+        viewModelScope.launch (Dispatchers.IO){
+            val recipes = repository.getCategories()
+            categoriesLiveData.postValue(recipes)
+        }
     }
 
     fun observeRandomMealLivedata() : LiveData<Meal> {
         return randomMealLiveData
     }
-    fun observePopularItemsLiveData(): LiveData<List<MealsByCategory>> {
+    fun observePopularItemsLiveData(): LiveData<MealsByCategory> {
         return popularItemsLiveData
     }
-    fun observeCategoriesLiveData(): LiveData<List<Category>> {
+    fun observeCategoriesLiveData(): LiveData<Category> {
         return categoriesLiveData
     }
 }

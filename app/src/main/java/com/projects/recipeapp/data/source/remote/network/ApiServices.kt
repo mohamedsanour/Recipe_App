@@ -1,8 +1,10 @@
 package com.projects.android8.myApp.data.source.remote.network
 
+import com.projects.android8.myApp.data.source.remote.model.Category
 import com.projects.android8.myApp.data.source.remote.model.CategoryList
 import com.projects.android8.myApp.data.source.remote.model.Meal
 import com.projects.android8.myApp.data.source.remote.model.MealList
+import com.projects.android8.myApp.data.source.remote.model.MealsByCategory
 import com.projects.android8.myApp.data.source.remote.model.MealsByCategoryList
 import com.projects.android8.myApp.data.source.remote.model.RandomMealResponse
 import retrofit2.Call
@@ -12,14 +14,14 @@ import retrofit2.http.Query
 interface ApiServices {
 
     @GET("random.php")
-    suspend fun getRandomMeal():ArrayList<MealList>
+    suspend fun getRandomMeal(): MealList
 
     @GET("filter.php")
-    fun getPopularItems(@Query("c") categoryName :String) : Call<MealsByCategoryList>
+    suspend fun getPopularItems(@Query("c") categoryName :String) : MealsByCategory
 
     @GET("categories.php")
-    fun getCategories() : Call<CategoryList>
+    suspend fun getCategories() : Category
 
     @GET("search.php?")
-    fun getMealByName(@Query("s") s:String):Call<RandomMealResponse>
+    fun getMealByName(@Query("s") s:String): RandomMealResponse
 }
