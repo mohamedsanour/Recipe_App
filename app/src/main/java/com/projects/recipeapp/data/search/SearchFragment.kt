@@ -8,6 +8,7 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
 import com.projects.android8.myApp.data.source.remote.model.MealDetail
 import com.projects.recipeapp.databinding.FragmentSearchBinding
@@ -25,6 +26,8 @@ class SearchFragment : Fragment() {
         super.onCreate(savedInstanceState)
         myAdapter = MealRecyclerAdapter()
         searchMvvm = ViewModelProvider(this)[SearchViewModel::class.java]
+
+
     }
 
     override fun onCreateView(
@@ -33,14 +36,22 @@ class SearchFragment : Fragment() {
     ): View? {
         binding = FragmentSearchBinding.inflate(inflater, container, false)
         return binding.root
+
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        binding.iconBack.setOnClickListener {
+            findNavController().navigateUp()
+        }
+
         onSearchClick()
         observeSearchLiveData()
+
     }
+
+
 
 
 
