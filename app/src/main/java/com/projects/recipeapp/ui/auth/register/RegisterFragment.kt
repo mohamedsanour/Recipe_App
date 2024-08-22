@@ -1,4 +1,4 @@
-package com.projects.recipeapp
+package com.projects.recipeapp.ui.auth.register
 
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
@@ -16,6 +16,7 @@ import android.widget.ImageButton
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import com.projects.recipeapp.R
 import com.projects.recipeapp.data.repository.UserRepository
 import com.projects.recipeapp.data.source.local.UserDatabase
 import com.projects.recipeapp.data.source.local.UserEntity

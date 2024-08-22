@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <item android:title="Home"
+    <item android:title="@string/home"
         android:icon="@drawable/baseline_home_24"
         android:id="@+id/homeFragment"
         />
 
-    <item android:title="Favorite"
+    <item android:title="@string/favorite"
         android:icon="@drawable/baseline_favorite_24"
         android:id="@+id/favoriteMeals"
         />
 
-    <item android:title="Category"
+    <item android:title="@string/category"
         android:icon="@drawable/baseline_category_24"
         android:id="@+id/categoryFragment"
 
         />
-    <item android:title="Setting"
+    <item android:title="@string/setting"
         android:icon="@drawable/baseline_settings_24"
         android:id="@+id/setting"
         />

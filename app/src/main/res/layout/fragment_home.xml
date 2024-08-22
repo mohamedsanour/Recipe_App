@@ -65,7 +65,7 @@
                                 android:layout_weight="3"
                                 android:fontFamily="@font/welcome_font"
                                 android:text="@string/welcome"
-                                android:textColor="@color/black"
+                                android:textColor="@color/md_theme_primary"
                                 android:textSize="32sp" />
 
                             <TextView
@@ -75,7 +75,7 @@
                                 android:layout_gravity="center_vertical"
                                 android:layout_marginStart="4dp"
                                 android:layout_weight="2"
-                                android:textColor="@color/black"
+                                android:textColor="@color/md_theme_primary"
                                 android:fontFamily="@font/welcome_font"
                                 android:textSize="32sp" />
 
@@ -85,6 +85,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center_vertical"
                                 android:layout_weight="3"
+                                app:tint="@color/md_theme_primary"
                                 android:background="@color/md_theme_background"
                                 android:backgroundTint="@color/md_theme_background"
                                 android:importantForAccessibility="no"
@@ -144,11 +145,10 @@
                             android:id="@+id/rec_view_meals_popular"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="24dp"
+                            android:layout_marginStart="16dp"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/tv_over_pup_items"
                             tools:ignore="SpeakableTextPresentCheck"
-                            android:layout_marginEnd="12dp"
                             tools:itemCount="5"
                             tools:listitem="@layout/popular_items" />
 
@@ -204,21 +204,19 @@
                 </RelativeLayout>
             </androidx.core.widget.NestedScrollView>
 
-
-            <com.google.android.material.bottomnavigation.BottomNavigationView
-                android:id="@+id/bottom_navigation"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/md_theme_primary"
-                app:itemIconTint="@color/white"
-                app:itemTextColor="@color/white"
-                app:labelVisibilityMode="labeled"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:menu="@menu/bottom_navigation" />
-
-
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_navigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/md_theme_primary"
+        app:itemIconTint="@color/md_theme_background"
+        app:itemTextColor="@color/md_theme_background"
+        app:labelVisibilityMode="selected"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:menu="@menu/bottom_navigation" />
 </androidx.constraintlayout.widget.ConstraintLayout>

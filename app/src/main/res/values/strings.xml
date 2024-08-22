@@ -3,9 +3,8 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="welcome">Welcome</string>
-    <string name="what_would_you_like_to_eat">What would you like to eat</string>
     <string name="popular_items">popular items</string>
-    <string name="category">category</string>
+    <string name="category">Category</string>
     <string name="what_would_you_like_to_eat_">what would you like to eat ?</string>
     <string name="type_meal_name">Type meal name ...</string>
     <string name="email_address">  Email Address</string>
@@ -20,4 +19,7 @@
     <string name="hello">Hello!</string>
     <string name="now_you_can_login">Now You Can Login</string>
     <string name="login">Login</string>
+    <string name="favorite">Favorite</string>
+    <string name="setting">Setting</string>
+    <string name="home">Home</string>
 </resources>
