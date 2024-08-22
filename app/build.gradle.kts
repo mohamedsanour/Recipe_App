@@ -49,6 +49,9 @@ dependencies {
     //view model
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.4")
     implementation("androidx.activity:activity-ktx:1.9.1")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-android:2.8.4")
+    //live data
+    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.4")
 
     // logging interceptor
     implementation("com.squareup.okhttp3:logging-interceptor:5.0.0-alpha.10")
