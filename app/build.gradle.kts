@@ -81,6 +81,17 @@ dependencies {
     //lottie
     implementation("com.airbnb.android:lottie:3.4.0")
 
+    // preferences
+    implementation("androidx.preference:preference-ktx:1.2.1")
+
+    //android splash api
+    implementation("androidx.core:core-splashscreen:1.0.1")
+
+    //gif
+    implementation ("pl.droidsonroids.gif:android-gif-drawable:1.2.17")
+
+
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)

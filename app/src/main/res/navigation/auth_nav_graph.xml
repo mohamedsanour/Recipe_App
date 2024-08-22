@@ -13,9 +13,6 @@
         <action
             android:id="@+id/action_splashFragment_to_loginFragment"
             app:destination="@id/loginFragment" />
-        <action
-            android:id="@+id/action_splashFragment_to_recipe_nav_graph"
-            app:destination="@id/recipe_nav_graph" />
     </fragment>
     <fragment
         android:id="@+id/loginFragment"
@@ -35,5 +32,4 @@
             android:id="@+id/action_registerFragment_to_loginFragment"
             app:destination="@id/loginFragment" />
     </fragment>
-    <include app:graph="@navigation/recipe_nav_graph" />
 </navigation>
