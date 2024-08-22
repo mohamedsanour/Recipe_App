@@ -5,7 +5,7 @@
     android:id="@+id/root_home"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@color/md_theme_background"
     tools:context=".data.home.HomeFragment">
 
     <androidx.core.widget.NestedScrollView
@@ -48,34 +48,48 @@
 
                         <LinearLayout
                             android:id="@+id/header"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="30dp"
+                            android:layout_marginHorizontal="16dp"
                             android:layout_marginTop="12dp"
-                            android:layout_marginEnd="20dp"
                             android:orientation="horizontal"
+                            app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent">
 
                             <TextView
                                 android:id="@+id/tv_home"
-                                android:layout_width="wrap_content"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:layout_weight="3"
                                 android:fontFamily="@font/welcome_font"
                                 android:text="@string/welcome"
                                 android:textColor="@color/black"
-                                android:textSize="36sp" />
+                                android:textSize="32sp" />
 
-                            <ImageView
+                            <TextView
+                                android:id="@+id/first_name_display_text_view"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:layout_marginStart="4dp"
+                                android:layout_weight="2"
+                                android:textColor="@color/black"
+                                android:fontFamily="@font/welcome_font"
+                                android:textSize="32sp" />
+
+                            <ImageButton
                                 android:id="@+id/img_search"
-                                android:layout_width="wrap_content"
-                                android:layout_height="match_parent"
-                                android:layout_gravity="bottom|center"
-                                android:layout_marginStart="230dp"
-                                android:layout_marginEnd="24dp"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:layout_weight="3"
+                                android:background="@color/md_theme_background"
+                                android:backgroundTint="@color/md_theme_background"
                                 android:importantForAccessibility="no"
-                                android:scaleType="centerCrop"
-                                android:src="@drawable/search" />
+                                android:src="@drawable/search_icon"
+                                tools:ignore="TouchTargetSizeCheck" />
                         </LinearLayout>
 
                         <TextView
@@ -111,7 +125,7 @@
                                 android:layout_height="184dp"
                                 android:importantForAccessibility="no"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/mealtest" />
+                                android:src="@drawable/meal_test" />
                         </androidx.cardview.widget.CardView>
 
                         <TextView
@@ -131,9 +145,9 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="24dp"
-                            android:layout_marginEnd="12dp"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/tv_over_pup_items"
+                            tools:ignore="SpeakableTextPresentCheck"
                             tools:itemCount="1"
                             tools:listitem="@layout/popular_items" />
 
