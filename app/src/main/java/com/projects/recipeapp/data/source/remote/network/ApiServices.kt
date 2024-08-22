@@ -17,10 +17,10 @@ interface ApiServices {
     suspend fun getRandomMeal(): MealList
 
     @GET("filter.php")
-    suspend fun getPopularItems(@Query("c") categoryName :String) : MealsByCategory
+    suspend fun getPopularItems(@Query("c") categoryName :String) : MealsByCategoryList
 
     @GET("categories.php")
-    suspend fun getCategories() : Category
+    suspend fun getCategories() : CategoryList
 
     @GET("search.php?")
     fun getMealByName(@Query("s") s:String): RandomMealResponse

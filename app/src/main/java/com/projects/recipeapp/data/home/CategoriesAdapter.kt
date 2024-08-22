@@ -5,12 +5,13 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.projects.android8.myApp.data.source.remote.model.Category
+import com.projects.android8.myApp.data.source.remote.model.CategoryList
 import com.projects.recipeapp.databinding.CategoryItemsBinding
 
 class CategoriesAdapter(): RecyclerView.Adapter<CategoriesAdapter.CategoryViewHolder>() {
     private var categoriesList = ArrayList<Category>()
-    fun setCategoriesList(categoriesList: List<Category>){
-        this.categoriesList = categoriesList as ArrayList<Category>
+    fun setCategoriesList(categoriesList: CategoryList){
+        this.categoriesList = categoriesList.categories as ArrayList<Category>
         notifyDataSetChanged()
     }
 

@@ -21,8 +21,8 @@ import retrofit2.Response
 
 class HomeViewModel() : ViewModel() {
     private var randomMealLiveData = MutableLiveData<Meal>()
-    private var popularItemsLiveData = MutableLiveData<MealsByCategory>()
-    private var categoriesLiveData = MutableLiveData<Category>()
+    private var popularItemsLiveData = MutableLiveData<MealsByCategoryList>()
+    private var categoriesLiveData = MutableLiveData<CategoryList>()
     private var searchMealsLiveData = MutableLiveData<List<Meal>>()
     private val repository = MainRepository()
     private val _recipes = MutableLiveData<MealList>()
@@ -55,10 +55,10 @@ class HomeViewModel() : ViewModel() {
     fun observeRandomMealLivedata() : LiveData<Meal> {
         return randomMealLiveData
     }
-    fun observePopularItemsLiveData(): LiveData<MealsByCategory> {
+    fun observePopularItemsLiveData(): LiveData<MealsByCategoryList> {
         return popularItemsLiveData
     }
-    fun observeCategoriesLiveData(): LiveData<Category> {
+    fun observeCategoriesLiveData(): LiveData<CategoryList> {
         return categoriesLiveData
     }
 }
