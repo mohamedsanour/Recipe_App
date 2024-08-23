@@ -17,8 +17,6 @@ interface DataDao {
     @Update
     fun updateFavorite(meal: Recipe.MealDB)
 
-    @Query("SELECT * FROM meal_information order by mealId asc")
-    fun getAllSavedMeals(): LiveData<List<Recipe.MealDB>>
 
     @Query("SELECT * FROM meal_information WHERE mealId =:id")
     fun getMealById(id: String): Recipe.MealDB
