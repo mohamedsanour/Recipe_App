@@ -10,22 +10,28 @@
         android:id="@+id/appbar"
         android:layout_width="match_parent"
         android:layout_height="230dp"
-        android:backgroundTint="@color/md_theme_primaryContainer">
+        android:backgroundTint="@color/md_theme_primary">
 
         <com.google.android.material.appbar.CollapsingToolbarLayout
             android:id="@+id/collapsing_toolbar"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            app:contentScrim="@color/md_theme_primaryContainer"
-            app:layout_scrollFlags="scroll|snap|exitUntilCollapsed"
-            app:title="Meal Name">
+            app:contentScrim="@color/md_theme_primary"
+            app:layout_scrollFlags="scroll|snap|exitUntilCollapsed">
 
             <ImageView
                 android:id="@+id/meal_image_view"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:importantForAccessibility="no"
                 android:scaleType="centerCrop"
                 android:src="@drawable/mealtest" />
+
+            <TextView
+                android:id="@+id/textView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="area" />
 
             <androidx.appcompat.widget.Toolbar
                 android:id="@+id/toolbar"
@@ -48,9 +54,10 @@
         android:id="@+id/add_to_favourite_button"
         android:layout_width="64dp"
         android:layout_height="64dp"
-        android:layout_marginEnd="10dp"
         android:layout_gravity="bottom|end"
+        android:layout_marginEnd="10dp"
         android:background="trans"
+        android:importantForAccessibility="no"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_favourite"
         app:layout_anchor="@id/indicator_progress_bar"
@@ -71,9 +78,9 @@
                 android:id="@+id/linerLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
                 android:layout_marginStart="5dp"
                 android:layout_marginEnd="5dp"
+                android:orientation="horizontal"
                 app:layout_constraintTop_toTopOf="parent">
 
                 <ImageView
@@ -83,10 +90,10 @@
                     android:src="@drawable/ic_category" />
 
                 <TextView
+                    android:id="@+id/category"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Category"
                     android:textColor="@color/md_theme_onTertiaryContainer"
                     android:textStyle="bold" />
 
@@ -100,7 +107,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Area"
+                    android:id="@+id/area"
                     android:textColor="@color/md_theme_onTertiaryContainer"
                     android:textStyle="bold" />
 
