@@ -1,22 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/cardview"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="3dp"
     app:cardCornerRadius="8dp"
     app:cardElevation="4dp"
-    app:layout_constraintEnd_toEndOf="parent"
+    android:id="@+id/cardview"
+    app:layout_constraintTop_toTopOf="parent"
     app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toTopOf="parent">
+    app:layout_constraintEnd_toEndOf="parent">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="150dp">
+        android:layout_height="150dp"
+        >
 
         <ImageView
+            android:layout_marginTop="4dp"
             android:id="@+id/category_image_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -29,22 +30,25 @@
             app:layout_constraintVertical_bias="0.0" />
 
 
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:layout_width="44dp"
+        <ImageButton
+            android:id="@+id/add_to_favourite_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="16dp"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
             android:src="@drawable/ic_favourite"
-            android:layout_height="44dp"
-            android:layout_marginEnd="24dp"
-            android:layout_marginBottom="16dp"
-            app:layout_anchorGravity="bottom|end"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.843" />
 
         <TextView
             android:id="@+id/category_name_text_view"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            android:text="Category"
+            android:text="@string/category"
             android:textColor="@color/white"
             android:textSize="16sp"
             android:textStyle="bold"
