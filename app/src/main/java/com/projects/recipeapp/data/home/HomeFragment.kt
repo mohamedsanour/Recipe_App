@@ -29,6 +29,16 @@ class HomeFragment : Fragment() {
     private lateinit var popularItemsAdapter: MostPopularAdapter
     private lateinit var categoriesAdapter: CategoriesAdapter
 
+    companion object{
+        const val MEAL_ID="com.example.easyfood.ui.fragments.idMeal"
+        const val MEAL_NAME="com.example.easyfood.ui.fragments.nameMeal"
+        const val MEAL_THUMB="com.example.easyfood.ui.fragments.thumbMeal"
+        const val CATEGORY_NAME=" com.example.easyfood.ui.fragments.categoryName"
+        const val MEAL_STR=" com.example.easyfood.ui.fragments.strMeal"
+        const val MEAL_AREA=" com.example.easyfood.ui.fragments.strArea"
+
+
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         homeMvvm = ViewModelProvider(this)[HomeViewModel::class.java]
