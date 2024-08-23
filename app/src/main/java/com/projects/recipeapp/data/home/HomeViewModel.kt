@@ -43,7 +43,6 @@ class HomeViewModel() : ViewModel() {
         }
     }
 
-    fun observeSearchMealsLiveData() : LiveData<List<Meal>> = searchMealsLiveData
 
     fun getCategories(){
         viewModelScope.launch (Dispatchers.IO){

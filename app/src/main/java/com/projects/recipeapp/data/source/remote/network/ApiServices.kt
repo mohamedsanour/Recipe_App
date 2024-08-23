@@ -23,5 +23,5 @@ interface ApiServices {
     suspend fun getCategories() : CategoryList
 
     @GET("search.php?")
-    fun getMealByName(@Query("s") s:String): RandomMealResponse
+    suspend fun getMealByName(@Query("s") s:String): RandomMealResponse
 }

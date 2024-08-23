@@ -8,6 +8,7 @@ class MainRepository {
     suspend fun getRecipe() = apiServices.getRandomMeal()
     suspend fun getPopularItems(categoryName:String) = apiServices.getPopularItems(categoryName)
     suspend fun getCategories() = apiServices.getCategories()
+    suspend fun getMealByName(name:String) = apiServices.getMealByName(name)
 
 
 }

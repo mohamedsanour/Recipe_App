@@ -11,6 +11,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
 import com.projects.android8.myApp.data.source.remote.model.MealDetail
+import com.projects.android8.myApp.data.source.remote.model.RandomMealResponse
 import com.projects.recipeapp.databinding.FragmentSearchBinding
 
 class SearchFragment : Fragment() {
@@ -64,22 +65,23 @@ class SearchFragment : Fragment() {
 
     private fun observeSearchLiveData() {
         searchMvvm.observeSearchLiveData()
-            .observe(viewLifecycleOwner, object : Observer<MealDetail> {
-                override fun onChanged(t: MealDetail) {
+            .observe(viewLifecycleOwner, object : Observer<RandomMealResponse> {
+                override fun onChanged(t: RandomMealResponse) {
                     if (t == null) {
                         Toast.makeText(context, "No such a meal", Toast.LENGTH_SHORT).show()
                     } else {
+                        var meal = t.meals.firstOrNull()
                         binding.apply {
 
-                            mealId = t.idMeal
-                            mealStr = t.strMeal
-                            mealThub = t.strMealThumb
+                            mealId = meal?.idMeal?:""
+                            mealStr = meal?.strMeal?:""
+                            mealThub = meal?.strMealThumb?:""
 
                             Glide.with(context!!.applicationContext)
-                                .load(t.strMealThumb)
+                                .load(meal?.strMealThumb)
                                 .into(imgSearchedMeal)
 
-                            tvSearchedMeal.text = t.strMeal
+                            tvSearchedMeal.text = meal?.strMeal
                             searchedMealCard.visibility = View.VISIBLE
                         }
                     }

@@ -31,6 +31,8 @@ class MostPopularAdapter(): RecyclerView.Adapter<MostPopularAdapter.PopularMealV
         holder.itemView.setOnClickListener{
             onItemClick.invoke(mealsList[position])
         }
+
     }
+    
     class PopularMealViewHolder(val binding:PopularItemsBinding) : RecyclerView.ViewHolder(binding.root)
 }

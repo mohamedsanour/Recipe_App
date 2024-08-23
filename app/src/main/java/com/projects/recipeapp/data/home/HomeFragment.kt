@@ -17,6 +17,7 @@ import com.projects.android8.myApp.data.source.remote.model.Meal
 import com.projects.android8.myApp.data.source.remote.model.MealsByCategory
 import com.projects.android8.myApp.data.source.remote.model.MealsByCategoryList
 import com.projects.recipeapp.R
+import com.projects.recipeapp.RecipeDetailFragment
 import com.projects.recipeapp.databinding.FragmentHomeBinding
 
 
@@ -49,6 +50,7 @@ class HomeFragment : Fragment()  {
 
         homeMvvm.getRandomMeal()
         observerRandomMeal()
+        onRandomMealClick()
 
 
         homeMvvm.getPopularItems()
@@ -65,6 +67,13 @@ class HomeFragment : Fragment()  {
         }
 
 
+
+    }
+
+    private fun onRandomMealClick() {
+        binding.imgRandomMeal.setOnClickListener {
+            findNavController().navigate(R.id.action_homeFragment_to_recipeDetailFragment)
+        }
     }
 
     private fun prepareCategoriesRecyclerView() {
@@ -103,7 +112,6 @@ class HomeFragment : Fragment()  {
         }
 
     }
-
     private fun observerRandomMeal() {
         homeMvvm.observeRandomMealLivedata().observe(viewLifecycleOwner
         ) { value ->
@@ -112,5 +120,4 @@ class HomeFragment : Fragment()  {
                 .into(binding.imgRandomMeal)
         }
     }
-
 }

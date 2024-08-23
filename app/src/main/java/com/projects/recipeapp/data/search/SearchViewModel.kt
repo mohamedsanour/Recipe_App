@@ -6,15 +6,23 @@ import android.widget.Toast
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.projects.android8.myApp.data.source.remote.model.MealDetail
+import com.projects.android8.myApp.data.source.remote.model.MealList
 import com.projects.android8.myApp.data.source.remote.model.RandomMealResponse
 import com.projects.android8.myApp.data.source.remote.network.RetrofitModule
+import com.projects.recipeapp.data.repository.MainRepository
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
 class SearchViewModel : ViewModel() {
-    private var searchedMealLiveData = MutableLiveData<MealDetail>()
+    private var searchedMealLiveData = MutableLiveData<RandomMealResponse>()
+    private val repository = MainRepository()
+    private val _recipes = MutableLiveData<RandomMealResponse>()
+    val recipes : LiveData<RandomMealResponse> = _recipes
 
 
     fun searchMealDetail(name: String,context: Context?) {
@@ -31,9 +39,16 @@ class SearchViewModel : ViewModel() {
 //            }
 //
 //        })
+        viewModelScope.launch (Dispatchers.IO){
+            val recipes = repository.getMealByName(name)
+            searchedMealLiveData.postValue(recipes)
+        }
+
     }
 
-    fun observeSearchLiveData(): LiveData<MealDetail> {
+    fun observeSearchLiveData(): LiveData<RandomMealResponse> {
         return searchedMealLiveData
     }
+
+
 }
