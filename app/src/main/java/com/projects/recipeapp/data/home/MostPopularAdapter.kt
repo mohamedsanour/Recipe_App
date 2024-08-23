@@ -5,13 +5,14 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.projects.android8.myApp.data.source.remote.model.MealsByCategory
+import com.projects.android8.myApp.data.source.remote.model.MealsByCategoryList
 import com.projects.recipeapp.databinding.PopularItemsBinding
 
 class MostPopularAdapter(): RecyclerView.Adapter<MostPopularAdapter.PopularMealViewHolder>() {
     lateinit var onItemClick : ((MealsByCategory) -> Unit)
     private var mealsList = ArrayList<MealsByCategory>()
-    fun setMeals(mealsList :ArrayList<MealsByCategory>){
-        this.mealsList = mealsList
+    fun setMeals(mealsList :MealsByCategoryList){
+        this.mealsList = mealsList.meals as ArrayList<MealsByCategory>
         notifyDataSetChanged()
     }
 

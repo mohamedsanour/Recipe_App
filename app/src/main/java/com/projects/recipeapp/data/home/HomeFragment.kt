@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.projects.android8.myApp.data.source.remote.model.Meal
 import com.projects.android8.myApp.data.source.remote.model.MealsByCategory
+import com.projects.android8.myApp.data.source.remote.model.MealsByCategoryList
 import com.projects.recipeapp.R
 import com.projects.recipeapp.data.repository.UserRepository
 import com.projects.recipeapp.data.source.local.UserDatabase
@@ -118,7 +119,7 @@ class HomeFragment : Fragment() {
 
     private fun observePopularItemsLiveData() {
         homeMvvm.observePopularItemsLiveData().observe(viewLifecycleOwner) { mealList ->
-            popularItemsAdapter.setMeals(mealsList = mealList as ArrayList<MealsByCategory>)
+            popularItemsAdapter.setMeals(mealsList = mealList as MealsByCategoryList)
         }
 
     }
