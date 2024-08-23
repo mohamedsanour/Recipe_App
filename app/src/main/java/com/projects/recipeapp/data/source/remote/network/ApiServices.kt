@@ -8,7 +8,11 @@ import retrofit2.Call
 import retrofit2.http.GET
 import retrofit2.http.Query
 
+
 interface ApiServices {
+
+    @GET("lookup.php?")
+    suspend fun getRecipeDetailsById (@Query("i") id : String) : MealList
 
     @GET("random.php")
     fun getRandomMeal() : Call<MealList>

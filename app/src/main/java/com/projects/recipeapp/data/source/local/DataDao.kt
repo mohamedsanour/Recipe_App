@@ -3,12 +3,23 @@ package com.projects.recipeapp.data.source.local
 import androidx.lifecycle.LiveData
 import androidx.room.Dao
 import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
 
 
+import androidx.room.OnConflictStrategy
+import com.projects.android8.myApp.data.source.remote.model.MealList
+
+
 @Dao
-interface UserDao {
+interface DataDao {
+    @Insert
+    suspend fun insertMeal(meal: MealList)
+
+    @Query("SELECT * FROM meal_information WHERE idMeal = :mealId")
+    suspend fun getMealById(mealId: Int): MealList?
+
+    }
+    interface UserDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertUser(user: UserEntity)
 
