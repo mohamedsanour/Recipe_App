@@ -144,5 +144,6 @@
     <color name="md_theme_surfaceContainerHigh_highContrast">#EBE7E4</color>
     <color name="md_theme_surfaceContainerHighest_highContrast">#E6E2DF</color>
     <color name="md_theme_hint">#928367</color>
+    <color name="md_theme_about_theme">#E0CFC3</color>
 
 </resources>
