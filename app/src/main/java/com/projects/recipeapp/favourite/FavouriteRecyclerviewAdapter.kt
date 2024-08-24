@@ -3,12 +3,16 @@ package com.projects.recipeapp.favourite
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import androidx.recyclerview.widget.RecyclerView.ViewHolder
+import com.bumptech.glide.Glide
+import com.bumptech.glide.request.RequestOptions
 import com.projects.recipeapp.R
 import com.projects.recipeapp.data.source.local.MealDB
 
-class FavouriteRecyclerviewAdapterclass (private val mList: List<MealDB>) : RecyclerView.Adapter<FavouriteRecyclerviewAdapterclass.ViewHolder>() {
+class FavouriteRecyclerviewAdapter(private var mList: List<MealDB>) :
+    RecyclerView.Adapter<FavouriteRecyclerviewAdapter.ViewHolder>() {
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -17,22 +21,39 @@ class FavouriteRecyclerviewAdapterclass (private val mList: List<MealDB>) : Recy
         return ViewHolder(view)
     }
 
-    // binds the list items to a view
+
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        val itemsViewModel = mList[position]
+        holder.favouriteMeal.text = itemsViewModel.strMeal
+        val imageUrl = itemsViewModel.strMealThumb
+        val requestOptions = RequestOptions()
+            .placeholder(R.drawable.placeholder_image)
+            .error(R.drawable.error_image)
 
-        val ItemsViewModel = mList[position]
-
+        if (!imageUrl.isNullOrEmpty()){
+            Glide.with(holder.itemView.context)
+                .load(imageUrl as String)
+                .apply(requestOptions)
+                .into(holder.imageFavouriteMeal)
+        }else{
+            holder.imageFavouriteMeal.setImageResource(R.drawable.placeholder_image)
+        }
 
     }
-
 
     override fun getItemCount(): Int {
         return mList.size
     }
 
-    class ViewHolder(ItemView: View) : RecyclerView.ViewHolder(ItemView) {
+    fun updateList(newList: List<MealDB>) {
+        mList = newList
+        notifyDataSetChanged()
+    }
 
-
+    class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val imageFavouriteMeal: ImageView = itemView.findViewById(R.id.img_fav_meal)
+        val favouriteMeal : TextView = itemView.findViewById(R.id.favourite_meal_textview)
 
     }
+
 }

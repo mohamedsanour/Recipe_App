@@ -1,6 +1,5 @@
 package com.projects.recipeapp.details
 
-import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -10,43 +9,56 @@ import com.projects.recipeapp.data.source.local.MealDB
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-class DetailsViewModel : ViewModel() {
+class DetailsViewModel() : ViewModel() { //Mohammed
     private val repository = MainRepository()
-
     private var _recipeDetailsById = MutableLiveData<MealDB>()
-    private val recipeDetailsById: LiveData<MealDB> = _recipeDetailsById
+    val recipeDetailsById: LiveData<MealDB> = _recipeDetailsById
 
-    private var _recipeAddedToFavourite = MutableLiveData<MealDB>()
-    private val recipeAddedToFavourite: LiveData<MealDB> = _recipeAddedToFavourite
+    private var _favourite = MutableLiveData<List<MealDB>>()
+     val favourite: LiveData<List<MealDB>> get() = _favourite
 
-    fun getRecipeDetailsById(id: String) {
+    fun getRecipeDetailsById(id: String) { //Mohammed
         viewModelScope.launch {
             val recipeDetailsById = repository.getRecipeDetailsById(id)
             recipeDetailsById?.let {
                 _recipeDetailsById.postValue(it)
-                Log.e("TAG", "getRecipeDetailsById:$recipeDetailsById ")
             }
-
         }
     }
 
-    fun addRecipeToFavorites() {
+    fun addRecipeToFavorites() { //Mohammed
         viewModelScope.launch(Dispatchers.IO) {
-            _recipeDetailsById.value?.let { repository.saveToFavourite(it) }
+            _recipeDetailsById.value?.let {
+                repository.saveToFavourite(it)
 
+
+            }
         }
-
     }
-    fun removeRecipeFromFavorites() {
+
+
+    fun removeRecipeFromFavorites() { //Mohammed
         viewModelScope.launch(Dispatchers.IO) {
-            _recipeDetailsById.value?.let { repository.removeFromFavourite(it) }
+            _recipeDetailsById.value?.let { it.idMeal?.let { it1 ->
+                repository.removeFromFavourite(
+                    it1
+                )
+            } }
         }
 
     }
 
+    suspend fun getAllFavourite() { //Mohammed
+        _favourite = repository.getFavouriteMeals() as MutableLiveData
+    }
 
-    fun observeGetRecipeByIdLiveData(): LiveData<MealDB> {
+    fun observeGetRecipeByIdLiveData(): LiveData<MealDB> { //Mohammed
         return recipeDetailsById
     }
+
+
+
 }
+
+
 

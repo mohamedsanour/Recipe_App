@@ -14,27 +14,28 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
+import com.projects.recipeapp.R
 import com.projects.recipeapp.databinding.FragmentRecipeDetailBinding
 
-class RecipeDetailFragment : Fragment() {
+class RecipeDetailFragment : Fragment() { //Mohammed
     private lateinit var binding: FragmentRecipeDetailBinding
     private lateinit var detailsViewModel: DetailsViewModel
 
-    override fun onCreate(savedInstanceState: Bundle?) {
+    override fun onCreate(savedInstanceState: Bundle?) { // Mohammed
         super.onCreate(savedInstanceState)
         detailsViewModel = ViewModelProvider(this)[DetailsViewModel::class.java]
     }
 
 
-    override fun onCreateView(
+    override fun onCreateView( //Mohammed
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding = FragmentRecipeDetailBinding.inflate(inflater, container, false)
+        binding = FragmentRecipeDetailBinding.inflate(inflater, container, false) //Mohammed
         return binding.root
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) { //Mohammed
         super.onViewCreated(view, savedInstanceState)
         val recipeId = "52770"
         detailsViewModel.getRecipeDetailsById(recipeId)
@@ -42,24 +43,26 @@ class RecipeDetailFragment : Fragment() {
             startActivity(
                 Intent(
                     Intent.ACTION_VIEW,
-                    Uri.parse("https://www.youtube.com/watch?v=1IszT_guI08")
+                    Uri.parse("https://www.youtube.com/watch?v=1IszT_guI08") //Mohammed
                 )
             )
         }
 
-        var isFavourite = true
+        var isFavourite = true //Mohammed
         binding.addToFavouriteButton.setOnClickListener {
             isFavourite = !isFavourite
             if (isFavourite) {
-                detailsViewModel.removeRecipeFromFavorites()
-                TODO("Change image to unFavourite")
-            } else {
                 detailsViewModel.addRecipeToFavorites()
-                TODO("Change image to Favourite")
+                binding.addToFavouriteButton.setImageResource(R.drawable.ic_saved)
+                Toast.makeText(requireContext(), "Meal added to favorites", Toast.LENGTH_SHORT).show()
+            } else {
+                detailsViewModel.removeRecipeFromFavorites()
+                binding.addToFavouriteButton.setImageResource(R.drawable.ic_baseline_save_24)
+                Toast.makeText(requireContext(), "Meal removed from favorites", Toast.LENGTH_SHORT).show()
             }
         }
 
-        fun observerGetRecipeById() {
+        fun observerGetRecipeById() { //Mohammed
             detailsViewModel.observeGetRecipeByIdLiveData().observe(viewLifecycleOwner) { value ->
                 Glide.with(this)
                     .load(value.strMealThumb)

@@ -1,14 +1,15 @@
 package com.projects.recipeapp.data.source.local
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.google.gson.annotations.SerializedName
 
 
-@Entity(tableName = "meal_information" , primaryKeys = ["idMeal"])
+@Entity(tableName = "meal_information" , primaryKeys = ["idMeal"]) //Mohammed
 data class MealDB (
 
-    @SerializedName("idMeal"                      ) var idMeal                      : String? = null,
+    @SerializedName("idMeal"                      ) @ColumnInfo(name = "idMeal")var idMeal : String,
     @SerializedName("strMeal"                     ) var strMeal                     : String? = null,
     @SerializedName("strDrinkAlternate"           ) var strDrinkAlternate           : String? = null,
     @SerializedName("strCategory"                 ) var strCategory                 : String? = null,
@@ -24,6 +25,6 @@ data class MealDB (
 
 )
 
-data class MealList(
+data class MealList( //Mohammed
     @SerializedName("meals" ) var meals : ArrayList<MealDB> = arrayListOf()
 )
