@@ -6,20 +6,20 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 
 @Database(entities = [UserEntity::class], version = 1)
-abstract class UserDatabase : RoomDatabase() {
+abstract class RoomDB : RoomDatabase() {
     abstract fun userDao(): UserDao
 
     companion object {
         private const val DB_NAME = "user_database"
 
         @Volatile
-        private var INSTANCE: UserDatabase? = null
+        private var INSTANCE: RoomDB? = null
 
-        fun getInstance(context: Context): UserDatabase {
+        fun getInstance(context: Context): RoomDB {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
                     context.applicationContext,
-                    UserDatabase::class.java,
+                    RoomDB::class.java,
                     DB_NAME
                 ).build()
                 INSTANCE = instance
