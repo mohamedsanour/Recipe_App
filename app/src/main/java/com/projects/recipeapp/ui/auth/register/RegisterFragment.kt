@@ -18,7 +18,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.projects.recipeapp.R
 import com.projects.recipeapp.data.repository.UserRepository
-import com.projects.recipeapp.data.source.local.UserDatabase
+import com.projects.recipeapp.data.source.local.RoomDB
 import com.projects.recipeapp.data.source.local.UserEntity
 import com.projects.recipeapp.databinding.FragmentRegisterBinding
 import com.projects.recipeapp.ui.auth.AuthViewModel
@@ -44,7 +44,7 @@ class RegisterFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val userDao = UserDatabase.getInstance(requireContext()).userDao()
+        val userDao = RoomDB.getInstance(requireContext()).userDao()
         val repository by lazy { UserRepository(userDao) }
         val factory by lazy { AuthViewModelFactory(repository) }
         val authViewModel: AuthViewModel by viewModels { factory }

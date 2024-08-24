@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Recipe App</string>
+    <string name="login">تسجيل الدخول</string>
+    <string name="welcome">مرحبا</string>
+    <string name="what_would_you_like_to_eat">ماذا تحب أن تأكل؟</string>
+    <string name="popular_items">العناصر الشائعة</string>
+    <string name="category">الفئات</string>
+    <string name="email_address">عنوان البريد الإلكتروني</string>
+    <string name="password">كلمة المرور</string>
+    <string name="dont_have_an_account">ليس لديك حساب؟</string>
+    <string name="register">سجل</string>
+    <string name="already_have_an_account">لديك حساب بالفعل؟</string>
+    <string name="first_name">الاسم الاول</string>
+    <string name="last_name">الاسم الاخير</string>
+    <string name="phone_number">رقم الهاتف</string>
+    <string name="now_you_can_login">يمكنك تسجيل الدخول الان</string>
+    <string name="favorite">المفضلات</string>
+    <string name="setting">الاعدادات</string>
+    <string name="home">الرئيسية</string>
+    <string name="about">عن التطبيق</string>
+    <string name="log_out">تسجيل الخروج</string>
+    <string name="are_you_sure_you_want_to_log_out">هل انت متأكد انك تريد تسجيل الخروج؟</string>
+    <string name="cancel">أغلق</string>
+    <string name="epic_dishes">ملحمة الأطباق</string>
+    <string name="welcome_to_epic_dishes">مرحبا في ملحمة الأطباق!</string>
+    <string name="discover_a_world_of_delicious_recipes_whether_you_re_looking_for_a_quick_meal_or_an_elaborate_dinner_our_app_has_you_covered_with_easy_to_follow_recipes_and_beautiful_images">اكتشف عالما من الوصفات اللذيذة. سواء كنت تبحث عن وجبة سريعة أو عشاء متقن ، فإن تطبيقنا قد غطيك بوصفات سهلة المتابعة وصور جميلة.</string>
+    <string name="about_the_app">عن التطبيق</string>
+    <string name="recipe_app_is_designed_to_help_you_explore_and_create_recipes_with_ease_our_extensive_database_includes_a_variety_of_dishes_from_appetizers_to_desserts_each_with_detailed_instructions_and_ingredient_lists_we_aim_to_provide_a_seamless_cooking_experience_and_inspire_you_to_try_new_recipes">تم تصميم تطبيق الوصفة لمساعدتك على استكشاف وإنشاء الوصفات بسهولة. تتضمن قاعدة بياناتنا الواسعة مجموعة متنوعة من الأطباق ، من المقبلات إلى الحلويات ، ولكل منها تعليمات مفصلة وقوائم المكونات. نهدف إلى توفير تجربة طهي سلسة وإلهامك لتجربة وصفات جديدة.</string>
+    <string name="features">المميزات :</string>
+    <string name="_1_browse_a_diverse_collection_of_recipes_n2_save_your_favorite_recipes_for_quick_access_n3_search_for_recipes_n4_view_detailed_recipe_instructions_and_images_n5_watch_instructional_videos_for_select_recipes">1. تصفح مجموعة متنوعة من الوصفات 2. احفظ وصفاتك المفضلة للوصول السريع 3. ابحث عن الوصفات.  4. عرض تعليمات وصفة مفصلة والصور.  5. شاهد مقاطع الفيديو التعليمية لتحديد الوصفات</string>
+    <string name="creators">المساهمين</string>
+    <string name="mohamed_adel">محمد عادل</string>
+    <string name="menna_abdel_aziz">منه عبد العزيز</string>
+    <string name="contact_us">تواصل معنا</string>
+    <string name="feedback">نحن نقدر ملاحظاتك! إذا كان لديك أي أسئلة أو اقتراحات أو كنت بحاجة إلى دعم ، فيرجى الاتصال بنا على:</string>
+    <string name="we_value_your_feedback_if_you_have_any_questions_suggestions_or_need_support_please_contact_us_at_nemail_support_epicdiches_com">نحن نقدر ملاحظاتك! إذا كان لديك أي أسئلة أو اقتراحات أو كنت بحاجة إلى دعم ، فيرجى الاتصال بنا على: البريد الإلكتروني: support@epicdiches.com</string>
+    <string name="thank_you_for_using_recipe_app_nwe_appreciate_your_support_and_hope_you_enjoy_exploring_and_cooking_with_our_app_happy_cooking">شكرا لك على استخدام تطبيق الوصفة!  نحن نقدر دعمك ونأمل أن تستمتع بالاستكشاف والطهي باستخدام تطبيقنا. طبخ سعيد!</string>
+    <string name="invalid_email_address">عنوان البريد الإلكتروني غير صالح!</string>
+    <string name="all_fields_must_be_filled">يجب ملء جميع الخانات</string>
+    <string name="invalid_user">مستخدم غير موجود</string>
+    <string name="mohamed_gomah">محمد جمعة</string>
+</resources>
