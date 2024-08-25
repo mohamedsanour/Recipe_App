@@ -3,16 +3,15 @@ package com.projects.recipeapp.ui.auth.register
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.app.AlertDialog
-import android.content.Context
-import android.content.SharedPreferences
 import android.os.Bundle
 import android.util.Log
 import android.util.Patterns
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
+import android.widget.Toast
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -23,15 +22,18 @@ import com.projects.recipeapp.data.source.local.UserEntity
 import com.projects.recipeapp.databinding.FragmentRegisterBinding
 import com.projects.recipeapp.ui.auth.AuthViewModel
 import com.projects.recipeapp.ui.auth.AuthViewModelFactory
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class RegisterFragment : Fragment() {
     private var _binding: FragmentRegisterBinding? = null
     private val binding get() = _binding!!
 
-    private lateinit var sharedPreferences: SharedPreferences
-    private lateinit var editor: SharedPreferences.Editor
-
+    private lateinit var firstName: String
+    private lateinit var lastName: String
+    private lateinit var phone: String
+    private lateinit var email: String
+    private lateinit var password: String
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -44,6 +46,7 @@ class RegisterFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        //Initialize AuthViewModel
         val userDao = RoomDB.getInstance(requireContext()).userDao()
         val repository by lazy { UserRepository(userDao) }
         val factory by lazy { AuthViewModelFactory(repository) }
@@ -52,54 +55,69 @@ class RegisterFragment : Fragment() {
 
         lifecycleScope.launch {
 
-            binding.emailEditText.setOnFocusChangeListener { _, focused ->
-                if (!focused) {
-                    binding.emailInputLayout.helperText = validEmail()
-                }
-            }
-            binding.passwordEditText.setOnFocusChangeListener { _, focused ->
-                if (!focused) {
-                    binding.passwordInputLayout.helperText = validPassword()
-                }
-            }
-            binding.usePhoneNumberInputEditText.setOnFocusChangeListener { _, focused ->
-                if (!focused) {
-                    binding.userPhoneNumberInputLayout.helperText = validPhone()
-                }
+            fun isFormValid(): Boolean {
+                val isEmailValid = validEmail() == null
+                val isPasswordValid = validPassword() == null
+                val isPhoneValid = validPhone() == null
 
-            }
+                binding.emailInputLayout.helperText = validEmail()
+                binding.passwordInputLayout.helperText = validPassword()
+                binding.userPhoneNumberInputLayout.helperText = validPhone()
 
+                return isEmailValid && isPasswordValid && isPhoneValid
+            }
 
             binding.registerButton.setOnClickListener {
-                val firstName = binding.userFirstNameInputEditText.text.toString()
-                Log.e("TAG", "firstName: $firstName")
-                val lastName = binding.userLastNameInputEditText.text.toString()
-                val phone = binding.usePhoneNumberInputEditText.text.toString()
-                val email = binding.emailEditText.text.toString()
-                val password = binding.passwordEditText.text.toString()
-                val user = UserEntity(
-                    firstName = firstName,
-                    lastName = lastName,
-                    phoneNumber = phone,
-                    email = email,
-                    password = password
-                )
-                authViewModel.insetUser(user)
-                binding.progressCircular.visibility = View.VISIBLE
-                binding.registerButton.alpha = 0.5f
 
-                showSuccessDialog()
-                binding.progressCircular.visibility = View.GONE
-                binding.registerButton.alpha = 1f
+                getUserInput()
+                if (firstName.isNotEmpty() && lastName.isNotEmpty() && phone.isNotEmpty() && email.isNotEmpty() && password.isNotEmpty() && isFormValid()) {
+                    val user = UserEntity(
+                        firstName = firstName,
+                        lastName = lastName,
+                        phoneNumber = phone,
+                        email = email,
+                        password = password
+                    )
+
+                    binding.progressCircular.visibility = View.VISIBLE
+                    binding.registerButton.alpha = 0.5f
+
+                    lifecycleScope.launch {
+                        authViewModel.insetUser(user)
+
+                        Log.e(REGISTERED, " Registration Success")
+
+                        delay(1000)
+
+                        showSuccessDialog()
+
+                        binding.progressCircular.visibility = View.GONE
+                        binding.registerButton.alpha = 1f
+
+                    }
+                } else {
+                    Log.e(REGISTERED, " Registration Failed")
+                    binding.progressCircular.visibility = View.GONE
+                    binding.registerButton.alpha = 1f
+                    Toast.makeText(requireContext(), "Registration Failed", Toast.LENGTH_SHORT)
+                        .show()
+                }
 
             }
-
         }
 
         binding.backToLogin.setOnClickListener {
             findNavController().navigate(R.id.action_registerFragment_to_loginFragment)
         }
 
+    }
+
+    private fun getUserInput() {
+        firstName = binding.userFirstNameInputEditText.text.toString()
+        lastName = binding.userLastNameInputEditText.text.toString()
+        phone = binding.usePhoneNumberInputEditText.text.toString()
+        email = binding.emailEditText.text.toString()
+        password = binding.passwordEditText.text.toString()
     }
 
     private fun showSuccessDialog() {
@@ -135,25 +153,6 @@ class RegisterFragment : Fragment() {
         dialogBuilder.show()
     }
 
-
-    override fun onPause() {
-        super.onPause()
-        val firstName = binding.userFirstNameInputEditText.text.toString()
-        val lastName = binding.userLastNameInputEditText.text.toString()
-        val phone = binding.usePhoneNumberInputEditText.text.toString()
-        val email = binding.emailEditText.text.toString()
-        val password = binding.passwordEditText.text.toString()
-
-        sharedPreferences = requireContext().getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-        editor = sharedPreferences.edit()
-        editor.putString(FIRST_NAME, firstName)
-        editor.putString(LAST_NAME, lastName)
-        editor.putString(PHONE, phone)
-        editor.putString(EMAIL, email)
-        editor.putString(PASSWORD, password)
-        editor.apply()
-
-    }
 
     private fun validPhone(): String? {
         return if (binding.usePhoneNumberInputEditText.text.toString().length != 11) {
@@ -193,11 +192,6 @@ class RegisterFragment : Fragment() {
     }
 
     companion object {
-        private const val PREF_NAME = "user_prefs"
-        private const val FIRST_NAME = "user_first_name"
-        private const val LAST_NAME = "user_last_name"
-        private const val PHONE = "user_phone"
-        private const val EMAIL = "user_email"
-        private const val PASSWORD = "user_password"
+        private const val REGISTERED = "RegisterFragment"
     }
 }

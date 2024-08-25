@@ -13,7 +13,6 @@ import kotlinx.coroutines.launch
 class AuthViewModel(private val repository: UserRepository) : ViewModel() {
     private val _userData = MutableLiveData<List<UserEntity?>>()
     private val userData: LiveData<List<UserEntity?>> = _userData
-    val allUsers: LiveData<List<UserEntity>> = repository.allUsers
     fun insetUser(userEntity: UserEntity) = viewModelScope.launch {
         repository.insert(userEntity)
         _userData.value = listOf(userEntity)
