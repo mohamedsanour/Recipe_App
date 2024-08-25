@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/md_theme_background"
+    android:fitsSystemWindows="true"
+    tools:context=".AboutFragment">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/about_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/md_theme_primary"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navigationIcon="@drawable/back_backward_left_media_icon"
+        app:navigationIconTint="@color/white"
+        app:title="About"
+        app:titleMarginStart="12dp"
+        app:titleTextAppearance="@style/CustomToolbarTitleTextAppearance"
+        app:titleTextColor="@color/md_theme_background" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp"
+        app:layout_constraintTop_toBottomOf="@id/about_toolbar">
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/app_title_text_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/main_font_bold_italic"
+                android:paddingBottom="16dp"
+                android:text="@string/epic_dishes"
+                android:textSize="28sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/details_font"
+                android:paddingBottom="8dp"
+                android:text="@string/welcome_to_epic_dishes"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/hint_font"
+                android:paddingBottom="8dp"
+                android:text="@string/discover_a_world_of_delicious_recipes_whether_you_re_looking_for_a_quick_meal_or_an_elaborate_dinner_our_app_has_you_covered_with_easy_to_follow_recipes_and_beautiful_images" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/details_font"
+                android:paddingBottom="8dp"
+                android:text="@string/about_the_app"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/hint_font"
+                android:paddingBottom="8dp"
+                android:text="@string/recipe_app_is_designed_to_help_you_explore_and_create_recipes_with_ease_our_extensive_database_includes_a_variety_of_dishes_from_appetizers_to_desserts_each_with_detailed_instructions_and_ingredient_lists_we_aim_to_provide_a_seamless_cooking_experience_and_inspire_you_to_try_new_recipes" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/details_font"
+                android:paddingBottom="4dp"
+                android:text="@string/features"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/hint_font"
+                android:paddingHorizontal="8dp"
+                android:paddingBottom="8dp"
+                android:text="@string/_1_browse_a_diverse_collection_of_recipes_n2_save_your_favorite_recipes_for_quick_access_n3_search_for_recipes_n4_view_detailed_recipe_instructions_and_images_n5_watch_instructional_videos_for_select_recipes" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/details_font"
+                android:paddingBottom="4dp"
+                android:text="@string/creators"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="4dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/hint_font"
+                    android:gravity="center_vertical"
+                    android:text="@string/mohamed_adel"
+                    android:textStyle="bold" />
+
+                <ImageButton
+                    android:id="@+id/adel_github_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@color/md_theme_background"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/github_icon"
+                    tools:ignore="TouchTargetSizeCheck" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="4dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/hint_font"
+                    android:gravity="center_vertical"
+                    android:text="@string/mohamed_gomah"
+                    android:textStyle="bold" />
+
+                <ImageButton
+                    android:id="@+id/gomoah_github_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@color/md_theme_background"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/github_icon"
+                    tools:ignore="TouchTargetSizeCheck" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="4dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/hint_font"
+                    android:gravity="center_vertical"
+                    android:text="@string/menna_abdel_aziz"
+                    android:textStyle="bold" />
+
+                <ImageButton
+                    android:id="@+id/menna_github_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@color/md_theme_background"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/github_icon"
+                    tools:ignore="TouchTargetSizeCheck" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/details_font"
+                android:paddingBottom="4dp"
+                android:text="@string/contact_us"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:fontFamily="@font/hint_font"
+                android:text="@string/we_value_your_feedback_if_you_have_any_questions_suggestions_or_need_support_please_contact_us_at_nemail_support_epicdiches_com"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/hint_font"
+                android:text="@string/thank_you_for_using_recipe_app_nwe_appreciate_your_support_and_hope_you_enjoy_exploring_and_cooking_with_our_app_happy_cooking" />
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>
