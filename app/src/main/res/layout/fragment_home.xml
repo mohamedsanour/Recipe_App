@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".data.home.HomeFragment"
+    tools:context=".ui.home.HomeFragment"
     android:id="@+id/root_home"
     android:background="@color/white"
     >
@@ -129,12 +129,14 @@
                     app:layout_constraintTop_toBottomOf="@id/random_meal" />
 
                 <androidx.recyclerview.widget.RecyclerView
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    android:orientation="horizontal"
                     android:id="@+id/rec_view_meals_popular"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="24dp"
                     android:layout_marginEnd="12dp"
-                    tools:itemCount="5"
+                    tools:itemCount="1"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tv_over_pup_items"
                     tools:listitem="@layout/popular_items"
@@ -167,6 +169,9 @@
                     >
 
                     <androidx.recyclerview.widget.RecyclerView
+                        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                        android:orientation="vertical"
+                        app:spanCount="3"
                         android:id="@+id/rec_recycler_view"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"

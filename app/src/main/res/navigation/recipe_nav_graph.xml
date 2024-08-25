@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.projects.recipeapp.data.home.HomeFragment"
+        android:name="com.projects.recipeapp.ui.home.HomeFragment"
         android:label="fragment_home"
         tools:layout="@layout/fragment_home" >
         <action
@@ -37,7 +37,7 @@
     </fragment>
     <fragment
         android:id="@+id/searchFragment"
-        android:name="com.projects.recipeapp.data.search.SearchFragment"
+        android:name="com.projects.recipeapp.ui.search.SearchFragment"
         android:label="fragment_search"
         tools:layout="@layout/fragment_search" >
         <action
@@ -58,5 +58,8 @@
         <action
             android:id="@+id/action_recipeDetailFragment_to_favoriteFragment2"
             app:destination="@id/favoriteFragment" />
+        <argument
+            android:name="recipeId"
+            app:argType="string" />
     </fragment>
 </navigation>
