@@ -1,4 +1,4 @@
-package com.projects.recipeapp.ui.home
+package com.projects.recipeapp.ui.recipe.home
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -17,7 +17,7 @@ import com.projects.recipeapp.databinding.FragmentHomeBinding
 
 class HomeFragment : Fragment()  {
     private lateinit var binding : FragmentHomeBinding
-    private val homeViewModel :  HomeViewModel by viewModels()
+    private val homeViewModel : HomeViewModel by viewModels()
     private lateinit var popularItemsAdapter: MostPopularAdapter
     private lateinit var categoriesAdapter : CategoriesAdapter
 

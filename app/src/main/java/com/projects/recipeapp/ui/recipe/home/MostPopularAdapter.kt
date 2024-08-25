@@ -1,4 +1,4 @@
-package com.projects.recipeapp.ui.home
+package com.projects.recipeapp.ui.recipe.home
 
 import android.view.LayoutInflater
 import android.view.ViewGroup

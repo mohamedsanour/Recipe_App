@@ -1,4 +1,4 @@
-package com.projects.recipeapp.ui.search
+package com.projects.recipeapp.ui.recipe.search
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData

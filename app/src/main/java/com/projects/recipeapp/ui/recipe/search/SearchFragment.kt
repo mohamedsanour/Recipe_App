@@ -1,4 +1,4 @@
-package com.projects.recipeapp.ui.search
+package com.projects.recipeapp.ui.recipe.search
 
 import android.os.Bundle
 import android.view.LayoutInflater

@@ -1,4 +1,4 @@
-package com.projects.recipeapp.ui.home
+package com.projects.recipeapp.ui.recipe.home
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
