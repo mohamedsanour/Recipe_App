@@ -132,6 +132,8 @@ class RegisterFragment : Fragment() {
             findNavController().navigate(R.id.action_registerFragment_to_loginFragment)
         }
 
+        dialogBuilder.setCanceledOnTouchOutside(false)
+
         dialogBuilder.setOnShowListener {
             val dialogWindow = dialogBuilder.window
             dialogWindow?.let {
