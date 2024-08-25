@@ -10,7 +10,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
-import com.projects.android8.myApp.data.source.remote.model.Recipe
+import com.projects.android8.myApp.data.source.remote.model.MealDetail
 import com.projects.recipeapp.databinding.FragmentSearchBinding
 
 class SearchFragment : Fragment() {
@@ -64,8 +64,8 @@ class SearchFragment : Fragment() {
 
     private fun observeSearchLiveData() {
         searchMvvm.observeSearchLiveData()
-            .observe(viewLifecycleOwner, object : Observer<Recipe.MealDetail> {
-                override fun onChanged(t: Recipe.MealDetail) {
+            .observe(viewLifecycleOwner, object : Observer<MealDetail> {
+                override fun onChanged(t: MealDetail) {
                     if (t == null) {
                         Toast.makeText(context, "No such a meal", Toast.LENGTH_SHORT).show()
                     } else {

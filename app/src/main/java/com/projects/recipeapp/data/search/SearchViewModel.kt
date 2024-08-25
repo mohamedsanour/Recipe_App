@@ -1,10 +1,17 @@
 package com.projects.recipeapp.data.search
 
 import android.content.Context
+import android.util.Log
+import android.widget.Toast
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-
+import com.projects.android8.myApp.data.source.remote.model.MealDetail
+import com.projects.android8.myApp.data.source.remote.model.RandomMealResponse
+import com.projects.android8.myApp.data.source.remote.network.RetrofitModule
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
 class SearchViewModel : ViewModel() {
     private var searchedMealLiveData = MutableLiveData<MealDetail>()

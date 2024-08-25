@@ -1,4 +1,4 @@
-package com.projects.recipeapp.data.home
+package com.projects.recipeapp.ui.recipe.home
 
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
@@ -11,8 +11,10 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import android.widget.PopupMenu
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
@@ -20,6 +22,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
+import com.projects.android8.myApp.data.source.remote.model.MealsByCategory
 import com.google.android.material.button.MaterialButton
 import com.projects.android8.myApp.data.source.remote.model.Meal
 import com.projects.android8.myApp.data.source.remote.model.MealsByCategoryList
@@ -34,36 +37,22 @@ import com.projects.recipeapp.util.PreferenceHelper
 import kotlinx.coroutines.launch
 
 
-class HomeFragment : Fragment() {
-    private lateinit var binding: FragmentHomeBinding
-    private val homeMvvm: HomeViewModel by viewModels()
+class HomeFragment : Fragment()  {
+    private lateinit var binding : FragmentHomeBinding
+    private val homeViewModel : HomeViewModel by viewModels()
     private lateinit var popularItemsAdapter: MostPopularAdapter
-    private lateinit var categoriesAdapter: CategoriesAdapter
-
-    companion object {
-        const val MEAL_ID = "com.example.easyfood.ui.fragments.idMeal"
-        const val MEAL_NAME = "com.example.easyfood.ui.fragments.nameMeal"
-        const val MEAL_THUMB = "com.example.easyfood.ui.fragments.thumbMeal"
-        const val CATEGORY_NAME = " com.example.easyfood.ui.fragments.categoryName"
-        const val MEAL_STR = " com.example.easyfood.ui.fragments.strMeal"
-        const val MEAL_AREA = " com.example.easyfood.ui.fragments.strArea"
-
-
-    }
+    private lateinit var categoriesAdapter : CategoriesAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-//        homeMvvm = ViewModelProvider(this)[HomeViewModel::class.java]
         popularItemsAdapter = MostPopularAdapter()
-
     }
-
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding = FragmentHomeBinding.inflate(inflater, container, false)
+        binding =FragmentHomeBinding.inflate(inflater,container,false)
         return binding.root
     }
 
@@ -96,68 +85,68 @@ class HomeFragment : Fragment() {
 
         preparePopularItemRecyclerView()
 
-        homeMvvm.getRandomMeal()
+        homeViewModel.getRandomMeal()
         observerRandomMeal()
+        onRandomMealClick()
 
-
-        homeMvvm.getPopularItems()
+        homeViewModel.getPopularItems()
         observePopularItemsLiveData()
         onPopularItemClick()
 
-
         prepareCategoriesRecyclerView()
-        homeMvvm.getCategories()
+        homeViewModel.getCategories()
         observeCategoriesLiveData()
 
         binding.searchNavButton.setOnClickListener {
             findNavController().navigate(R.id.action_homeFragment_to_searchFragment)
         }
+    }
 
         binding.favoriteNavButton.setOnClickListener {
             findNavController().navigate(R.id.action_homeFragment_to_favoriteFragment)
         }
 
+    private fun onRandomMealClick() {
+        binding.imgRandomMeal.setOnClickListener {
+            findNavController().navigate(R.id.action_homeFragment_to_recipeDetailFragment)
+        }
     }
 
     private fun prepareCategoriesRecyclerView() {
         categoriesAdapter = CategoriesAdapter()
         binding.recRecyclerView.apply {
-            layoutManager = GridLayoutManager(context, 3, GridLayoutManager.VERTICAL, false)
             adapter = categoriesAdapter
         }
     }
 
     private fun observeCategoriesLiveData() {
-        homeMvvm.observeCategoriesLiveData().observe(viewLifecycleOwner, Observer { categories ->
+        homeViewModel.observeCategoriesLiveData().observe(viewLifecycleOwner) { categories ->
             categoriesAdapter.setCategoriesList(categories)
-        })
+        }
     }
 
     private fun onPopularItemClick() {
-        popularItemsAdapter.onItemClick = {
-
-            val intent = Intent(activity, Meal::class.java)
-
-        }
+        popularItemsAdapter.setCommunicator(object : MostPopularAdapter.Communicator {
+            override fun onItemClick(meal: MealsByCategory) {
+                Toast.makeText(context,"id = ${meal.idMeal}",Toast.LENGTH_SHORT).show()
+                findNavController().navigate(HomeFragmentDirections.actionHomeFragmentToRecipeDetailFragment(meal.idMeal))
+            }
+        })
     }
 
     private fun preparePopularItemRecyclerView() {
         binding.recViewMealsPopular.apply {
-            layoutManager = LinearLayoutManager(activity, LinearLayoutManager.HORIZONTAL, false)
             adapter = popularItemsAdapter
         }
     }
 
     private fun observePopularItemsLiveData() {
-        homeMvvm.observePopularItemsLiveData().observe(viewLifecycleOwner) { mealList ->
+        homeViewModel.observePopularItemsLiveData().observe(viewLifecycleOwner) { mealList ->
             popularItemsAdapter.setMeals(mealsList = mealList as MealsByCategoryList)
         }
-
     }
-
     private fun observerRandomMeal() {
-        homeMvvm.observeRandomMealLivedata().observe(
-            viewLifecycleOwner
+        homeViewModel.observeRandomMealLivedata().observe(viewLifecycleOwner
         ) { value ->
             Glide.with(this@HomeFragment)
                 .load(value.strMealThumb)

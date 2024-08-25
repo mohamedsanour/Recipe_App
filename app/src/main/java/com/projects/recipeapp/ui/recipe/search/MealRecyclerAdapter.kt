@@ -1,4 +1,4 @@
-package com.projects.recipeapp.data.search
+package com.projects.recipeapp.ui.recipe.search
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -11,15 +11,6 @@ class MealRecyclerAdapter : RecyclerView.Adapter<MealRecyclerAdapter.MealViewHol
 
     private var mealList: List<Meal> = ArrayList()
     private lateinit var setOnMealClickListener: SetOnMealClickListener
-
-    fun setCategoryList(mealList: List<Meal>) {
-        this.mealList = mealList
-        notifyDataSetChanged()
-    }
-
-    fun setOnMealClickListener(setOnMealClickListener: SetOnMealClickListener) {
-        this.setOnMealClickListener = setOnMealClickListener
-    }
 
     class MealViewHolder(val binding: MealCardBinding) : RecyclerView.ViewHolder(binding.root)
 

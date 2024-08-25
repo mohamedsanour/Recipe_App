@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.projects.recipeapp.data.home.HomeFragment"
+        android:name="com.projects.recipeapp.ui.recipe.home.HomeFragment"
         android:label="fragment_home"
         tools:layout="@layout/fragment_home">
         <action
@@ -21,6 +21,10 @@
             app:popUpTo="@id/homeFragment" />
         <action
             android:id="@+id/action_homeFragment_to_searchFragment"
+            app:destination="@id/searchFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_recipeDetailFragment2"
+            app:destination="@id/recipeDetailFragment" />
             app:destination="@id/searchFragment"
             app:popUpTo="@id/homeFragment"
             app:popUpToInclusive="true" />
@@ -32,7 +36,7 @@
     </fragment>
     <fragment
         android:id="@+id/favoriteFragment"
-        android:name="com.projects.recipeapp.details_and_favourite.FavouriteFragment"
+        android:name="com.projects.recipeapp.FavoriteFragment"
         android:label="fragment_favorite"
         tools:layout="@layout/fragment_favorite">
         <action
@@ -44,7 +48,7 @@
     </fragment>
     <fragment
         android:id="@+id/searchFragment"
-        android:name="com.projects.recipeapp.data.search.SearchFragment"
+        android:name="com.projects.recipeapp.ui.recipe.search.SearchFragment"
         android:label="fragment_search"
         tools:layout="@layout/fragment_search">
         <action
@@ -56,15 +60,18 @@
     </fragment>
     <fragment
         android:id="@+id/recipeDetailFragment"
-        android:name="com.projects.recipeapp.details_and_favourite.RecipeDetailFragment"
+        android:name="com.projects.recipeapp.RecipeDetailFragment"
         android:label="fragment_recipe_detail"
-        tools:layout="@layout/fragment_recipe_detail">
+        tools:layout="@layout/fragment_recipe_detail" >
         <action
             android:id="@+id/action_recipeDetailFragment_to_homeFragment"
             app:destination="@id/homeFragment" />
         <action
             android:id="@+id/action_recipeDetailFragment_to_favoriteFragment2"
             app:destination="@id/favoriteFragment" />
+        <argument
+            android:name="recipeId"
+            app:argType="string" />
     </fragment>
     <fragment
         android:id="@+id/aboutFragment"
