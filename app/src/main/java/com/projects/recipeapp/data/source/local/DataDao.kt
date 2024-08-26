@@ -4,29 +4,26 @@ import androidx.lifecycle.LiveData
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import androidx.room.Update
-import com.projects.android8.myApp.data.source.remote.model.Recipe
-
 
 @Dao
-interface DataDao {
-    @Insert
-    fun insertFavorite(meal: Recipe.MealDB)
+interface DataDao { //Mohammed
+    @Insert(onConflict = OnConflictStrategy.REPLACE) //Mohammed
+    suspend fun insertMeal(meal: MealDB) //Mohammed
 
-    @Update
-    fun updateFavorite(meal: Recipe.MealDB)
+    @Query("DELETE FROM meal_information WHERE idMeal = :idMeal") //Mohammed
+    suspend fun deleteMealById(idMeal: String) //Mohammed
 
-    @Query("SELECT * FROM meal_information order by mealId asc")
-    fun getAllSavedMeals(): LiveData<List<Recipe.MealDB>>
+    @Query("SELECT * FROM meal_information WHERE idMeal = :idMeal") //Mohammed
+    suspend fun getMealById(idMeal: String): MealDB? //Mohammed
 
-    @Query("SELECT * FROM meal_information WHERE mealId =:id")
-    fun getMealById(id: String): Recipe.MealDB
+    @Query("SELECT * FROM meal_information")  //Mohammed
+    fun getAllMeals(): LiveData<List<MealDB>> //Mohammed
 
-    @Query("DELETE FROM meal_information WHERE mealId =:id")
-    fun deleteMealById(id: String)
+    @Delete //Mohammed
+    fun deleteMeal(meal: MealDB)
 
-    @Delete
-    fun deleteMeal(meal: Recipe.MealDB)
+
 }
 

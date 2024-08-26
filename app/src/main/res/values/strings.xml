@@ -44,6 +44,5 @@
     <string name="search">Search</string>
     <string name="instructions">instructions</string>
     <string name="favorites">Favorites</string>
-
-
+    <string name="no_favorites">No Favourites…</string>
 </resources>

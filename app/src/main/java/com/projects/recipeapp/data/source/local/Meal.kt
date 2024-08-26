@@ -1,29 +1,26 @@
 package com.projects.recipeapp.data.source.local
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
-import androidx.room.PrimaryKey
 import com.google.gson.annotations.SerializedName
 
-
-@Entity(tableName = "meal_information" , primaryKeys = ["idMeal"])
-data class MealDB (
-
-    @SerializedName("idMeal"                      ) var idMeal                      : String? = null,
-    @SerializedName("strMeal"                     ) var strMeal                     : String? = null,
-    @SerializedName("strDrinkAlternate"           ) var strDrinkAlternate           : String? = null,
-    @SerializedName("strCategory"                 ) var strCategory                 : String? = null,
-    @SerializedName("strArea"                     ) var strArea                     : String? = null,
-    @SerializedName("strInstructions"             ) var strInstructions             : String? = null,
-    @SerializedName("strMealThumb"                ) var strMealThumb                : String? = null,
-    @SerializedName("strTags"                     ) var strTags                     : String? = null,
-    @SerializedName("strYoutube"                  ) var strYoutube                  : String? = null,
-    @SerializedName("strSource"                   ) var strSource                   : String? = null,
-    @SerializedName("strImageSource"              ) var strImageSource              : String? = null,
-    @SerializedName("strCreativeCommonsConfirmed" ) var strCreativeCommonsConfirmed : String? = null,
-    @SerializedName("dateModified"                ) var dateModified                : String? = null
-
+@Entity(tableName = "meal_information", primaryKeys = ["idMeal"]) //Mohammed
+data class MealDB( //Mohammed
+    @SerializedName("idMeal") @ColumnInfo(name = "idMeal") var idMeal: String, //Mohammed
+    @SerializedName("strMeal") @ColumnInfo(name = "strMeal") var strMeal: String? = null, //Mohammed
+    @SerializedName("strDrinkAlternate") @ColumnInfo(name = "strDrinkAlternate") var strDrinkAlternate: String? = null, //Mohammed
+    @SerializedName("strCategory") @ColumnInfo(name = "strCategory") var strCategory: String? = null, //Mohammed
+    @SerializedName("strArea") @ColumnInfo(name = "strArea") var strArea: String? = null, //Mohammed
+    @SerializedName("strInstructions") @ColumnInfo(name = "strInstructions") var strInstructions: String? = null, //Mohammed
+    @SerializedName("strMealThumb") @ColumnInfo(name = "strMealThumb") var strMealThumb: String? = null, //Mohammed
+    @SerializedName("strTags") @ColumnInfo(name = "strTags") var strTags: String? = null, //Mohammed
+    @SerializedName("strYoutube") @ColumnInfo(name = "strYoutube") var strYoutube: String? = null, //Mohammed
+    @SerializedName("strSource") @ColumnInfo(name = "strSource") var strSource: String? = null, //Mohammed
+    @SerializedName("strImageSource") @ColumnInfo(name = "strImageSource") var strImageSource: String? = null, //Mohammed
+    @SerializedName("strCreativeCommonsConfirmed") @ColumnInfo(name = "strCreativeCommonsConfirmed") var strCreativeCommonsConfirmed: String? = null, //Mohammed
+    @SerializedName("dateModified") @ColumnInfo(name = "dateModified") var dateModified: String? = null //Mohammed
 )
 
-data class MealList(
-    @SerializedName("meals" ) var meals : ArrayList<MealDB> = arrayListOf()
+data class MealList( //Mohammed
+    @SerializedName("meals") @ColumnInfo(name = "meals") var meals: ArrayList<MealDB> = arrayListOf()
 )
