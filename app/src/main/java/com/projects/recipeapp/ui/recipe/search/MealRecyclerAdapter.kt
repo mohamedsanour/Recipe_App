@@ -4,12 +4,12 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.projects.android8.myApp.data.source.remote.model.Meal
+import com.projects.recipeapp.data.source.local.MealDB
 import com.projects.recipeapp.databinding.MealCardBinding
 
 class MealRecyclerAdapter : RecyclerView.Adapter<MealRecyclerAdapter.MealViewHolder>() {
 
-    private var mealList: List<Meal> = ArrayList()
+    private var mealList: List<MealDB> = ArrayList()
     private lateinit var setOnMealClickListener: SetOnMealClickListener
 
     class MealViewHolder(val binding: MealCardBinding) : RecyclerView.ViewHolder(binding.root)
@@ -37,5 +37,5 @@ class MealRecyclerAdapter : RecyclerView.Adapter<MealRecyclerAdapter.MealViewHol
 }
 
 interface SetOnMealClickListener {
-    fun setOnClickListener(meal: Meal)
+    fun setOnClickListener(meal: MealDB)
 }

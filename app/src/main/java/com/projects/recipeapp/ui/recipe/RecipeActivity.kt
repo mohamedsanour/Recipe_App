@@ -3,16 +3,11 @@ package com.projects.recipeapp.ui.recipe
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.fragment.app.Fragment
 import androidx.navigation.findNavController
-import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.setupWithNavController
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.projects.recipeapp.R
 import com.projects.recipeapp.databinding.ActivityRecipeBinding
-import com.projects.recipeapp.details_and_favourite.FavoriteFragment
-import com.projects.recipeapp.ui.recipe.home.HomeFragment
-import com.projects.recipeapp.ui.recipe.search.SearchFragment
 
 class RecipeActivity : AppCompatActivity() {
 

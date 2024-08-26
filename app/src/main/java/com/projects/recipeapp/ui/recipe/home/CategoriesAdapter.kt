@@ -4,8 +4,8 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.projects.android8.myApp.data.source.remote.model.Category
-import com.projects.android8.myApp.data.source.remote.model.CategoryList
+import com.projects.recipeapp.data.source.remote.model.Category
+import com.projects.recipeapp.data.source.remote.model.CategoryList
 import com.projects.recipeapp.databinding.CategoryItemsBinding
 
 class CategoriesAdapter: RecyclerView.Adapter<CategoriesAdapter.CategoryViewHolder>() {

@@ -12,7 +12,7 @@ import kotlinx.coroutines.launch
 class DetailsViewModel(private val repository: MainRepository) : ViewModel() { //Mohammed
     private var _recipeDetailsById = MutableLiveData<MealDB>()
     private val recipeDetailsById: LiveData<MealDB> = _recipeDetailsById
-    private var favourites: LiveData<List<MealDB>> = repository.favouriteList
+    private var favourites: LiveData<List<MealDB>> = repository.favouriteList?: MutableLiveData()
 
     private var _isFavourite = MutableLiveData<Boolean>()
     val isFavourite: LiveData<Boolean> = _isFavourite
@@ -25,16 +25,7 @@ class DetailsViewModel(private val repository: MainRepository) : ViewModel() { /
                 checkIfFavourite(it.idMeal)
             }
         }
-
     }
-
-    private fun checkIfFavourite(mealId: String) {
-        viewModelScope.launch {
-            val meal = repository.getMealById(mealId)
-            _isFavourite.postValue(meal != null)
-        }
-    }
-
 
     fun addRecipeToFavorites() {
         viewModelScope.launch(Dispatchers.IO) {
@@ -55,6 +46,12 @@ class DetailsViewModel(private val repository: MainRepository) : ViewModel() { /
         }
     }
 
+    private fun checkIfFavourite(mealId: String) {
+        viewModelScope.launch {
+            val meal = repository.getMealById(mealId)
+            _isFavourite.postValue(meal != null)
+        }
+    }
 
     fun observeGetRecipeByIdLiveData(): LiveData<MealDB> { //Mohammed
         return recipeDetailsById

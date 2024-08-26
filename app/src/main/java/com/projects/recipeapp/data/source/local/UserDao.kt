@@ -5,6 +5,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+
 @Dao
 interface UserDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
@@ -13,6 +14,6 @@ interface UserDao {
     @Query("SELECT * FROM user_data ORDER BY id DESC")
     fun getAllUsers(): LiveData<List<UserEntity>>
 
-    @Query("SELECT * FROM user_data WHERE user_email LIKE :userEmail AND user_password LIKE :userPassword")
+    @Query("SELECT * FROM user_data WHERE user_email LIKE :userEmail AND user_password LIKE :userPassword LIMIT 1")
     suspend fun getUser(userEmail: String, userPassword: String): UserEntity?
 }

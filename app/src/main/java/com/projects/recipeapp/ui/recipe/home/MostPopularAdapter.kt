@@ -4,14 +4,14 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.projects.android8.myApp.data.source.remote.model.MealsByCategory
-import com.projects.android8.myApp.data.source.remote.model.MealsByCategoryList
+import com.projects.recipeapp.data.source.remote.model.MealsByCategory
+import com.projects.recipeapp.data.source.remote.model.MealsByCategoryList
 import com.projects.recipeapp.databinding.PopularItemsBinding
 
 class MostPopularAdapter: RecyclerView.Adapter<MostPopularAdapter.PopularMealViewHolder>() {
     private var communicator : Communicator?=null
     private var mealsList = ArrayList<MealsByCategory>()
-    fun setMeals(mealsList :MealsByCategoryList){
+    fun setMeals(mealsList : MealsByCategoryList){
         this.mealsList = mealsList.meals as ArrayList<MealsByCategory>
         notifyDataSetChanged()
     }
@@ -40,6 +40,6 @@ class MostPopularAdapter: RecyclerView.Adapter<MostPopularAdapter.PopularMealVie
     class PopularMealViewHolder(val binding:PopularItemsBinding) : RecyclerView.ViewHolder(binding.root)
 
     interface Communicator{
-        fun onItemClick(meal :MealsByCategory)
+        fun onItemClick(meal : MealsByCategory)
     }
 }

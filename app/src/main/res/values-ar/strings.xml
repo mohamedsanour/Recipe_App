@@ -44,4 +44,5 @@
     <string name="search">البحث</string>
     <string name="instructions">تعليمات</string>
     <string name="favorites">المفضلات</string>
+    <string name="no_favorites">لا يوجد مفضلات</string>
 </resources>

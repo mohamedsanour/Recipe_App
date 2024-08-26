@@ -27,7 +27,7 @@
     </fragment>
     <fragment
         android:id="@+id/favoriteFragment"
-        android:name="com.projects.recipeapp.details_and_favourite.FavoriteFragment"
+        android:name="com.projects.recipeapp.ui.recipe.favourite.FavouriteFragment"
         android:label="fragment_favorite"
         tools:layout="@layout/fragment_favorite">
         <action
@@ -45,7 +45,7 @@
     </fragment>
     <fragment
         android:id="@+id/recipeDetailFragment"
-        android:name="com.projects.recipeapp.details.RecipeDetailFragment"
+        android:name="com.projects.recipeapp.ui.recipe.details.RecipeDetailFragment"
         android:label="fragment_recipe_detail"
         tools:layout="@layout/fragment_recipe_detail">
         <action

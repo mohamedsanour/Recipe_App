@@ -32,7 +32,7 @@ class FavouriteRecyclerviewAdapter(private var mList: List<MealDB>) :
 
         if (!imageUrl.isNullOrEmpty()) {
             Glide.with(holder.itemView.context)
-                .load(imageUrl as String)
+                .load(imageUrl)
                 .apply(requestOptions)
                 .into(holder.imageFavouriteMeal)
         } else {

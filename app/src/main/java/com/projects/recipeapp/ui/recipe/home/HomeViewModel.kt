@@ -4,20 +4,20 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.projects.android8.myApp.data.source.remote.model.CategoryList
-import com.projects.android8.myApp.data.source.remote.model.Meal
-import com.projects.android8.myApp.data.source.remote.model.MealList
-import com.projects.android8.myApp.data.source.remote.model.MealsByCategoryList
+import com.projects.recipeapp.data.source.remote.model.CategoryList
+import com.projects.recipeapp.data.source.remote.model.MList
+import com.projects.recipeapp.data.source.remote.model.MealsByCategoryList
 import com.projects.recipeapp.data.repository.MainRepository
+import com.projects.recipeapp.data.source.local.MealDB
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 class HomeViewModel : ViewModel() {
-    private var randomMealLiveData = MutableLiveData<Meal>()
+    private var randomMealLiveData = MutableLiveData<MealDB>()
     private var popularItemsLiveData = MutableLiveData<MealsByCategoryList>()
     private var categoriesLiveData = MutableLiveData<CategoryList>()
     private val repository = MainRepository()
-    private val _recipes = MutableLiveData<MealList>()
+    private val _recipes = MutableLiveData<MList>()
 
     fun getRandomMeal() {
         viewModelScope.launch(Dispatchers.IO) {
@@ -41,7 +41,7 @@ class HomeViewModel : ViewModel() {
         }
     }
 
-    fun observeRandomMealLivedata(): LiveData<Meal> {
+    fun observeRandomMealLivedata(): LiveData<MealDB> {
         return randomMealLiveData
     }
 

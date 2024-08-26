@@ -11,16 +11,17 @@ import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.fragment.navArgs
 import com.bumptech.glide.Glide
 import com.projects.recipeapp.R
 import com.projects.recipeapp.data.repository.MainRepository
-import com.projects.recipeapp.data.source.local.MealDB
 import com.projects.recipeapp.data.source.local.RoomModule
 import com.projects.recipeapp.databinding.FragmentRecipeDetailBinding
 
 class RecipeDetailFragment : Fragment() { //Mohammed
     private lateinit var binding: FragmentRecipeDetailBinding
     private lateinit var detailsViewModel: DetailsViewModel
+    private val args: RecipeDetailFragmentArgs by navArgs()
 
     override fun onCreate(savedInstanceState: Bundle?) { // Mohammed
         super.onCreate(savedInstanceState)
@@ -42,7 +43,7 @@ class RecipeDetailFragment : Fragment() { //Mohammed
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val recipeId = "52772"
+        val recipeId = args.recipeId
         detailsViewModel.getRecipeDetailsById(recipeId)
 
         // Update the button based on the favourite status
@@ -69,8 +70,6 @@ class RecipeDetailFragment : Fragment() { //Mohammed
     }
 
 
-
-
     private fun observeGetRecipeById() {
         detailsViewModel.observeGetRecipeByIdLiveData().observe(viewLifecycleOwner) { value ->
             Glide.with(this)
@@ -82,7 +81,7 @@ class RecipeDetailFragment : Fragment() { //Mohammed
             binding.collapsingToolbar.title = value.strMeal
             binding.indicatorProgressBar.isVisible = false
             binding.youtubeImage.setOnClickListener {
-                startActivity(Intent(Intent.ACTION_VIEW ,Uri.parse(value.strYoutube)))
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(value.strYoutube)))
             }
         }
     }

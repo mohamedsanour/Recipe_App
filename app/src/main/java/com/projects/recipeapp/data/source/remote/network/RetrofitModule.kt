@@ -1,9 +1,11 @@
-package com.projects.android8.myApp.data.source.remote.network
+package com.projects.recipeapp.data.source.remote.network
 
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.util.concurrent.TimeUnit
+
 //Retrofit Client
 object RetrofitModule {
     private const val BASE_URL = "https://www.themealdb.com/api/json/v1/1/"
@@ -15,6 +17,9 @@ object RetrofitModule {
     }
     private val okHttpClient = OkHttpClient.Builder()
         .addInterceptor(loggingInterceptor)
+        .readTimeout(30, TimeUnit.SECONDS)
+        .connectTimeout(30, TimeUnit.SECONDS)
+        .writeTimeout(30, TimeUnit.SECONDS)
         .build()
 
     private val retrofitClient = Retrofit.Builder()

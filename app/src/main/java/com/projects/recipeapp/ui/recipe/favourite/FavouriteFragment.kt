@@ -21,7 +21,7 @@ class FavouriteFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val dataDao = RoomModule.getDatabase(requireContext()).dao()
+       val dataDao = RoomModule.getDatabase(requireContext()).dao()
         val repository = MainRepository(dataDao)
         val factory = DetailsViewModelFactory(repository)
         detailsViewModel = ViewModelProvider(this, factory)[DetailsViewModel::class.java]
@@ -55,6 +55,5 @@ class FavouriteFragment : Fragment() {
             }
         }
 
-        }
     }
 }
