@@ -1,4 +1,4 @@
-package com.projects.recipeapp.favourite
+package com.projects.recipeapp.ui.recipe.favourite
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -6,24 +6,26 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import com.projects.recipeapp.data.source.local.MealDB
-import com.projects.recipeapp.data.source.local.MealList
+import com.projects.recipeapp.data.repository.MainRepository
+import com.projects.recipeapp.data.source.local.RoomModule
 import com.projects.recipeapp.databinding.FragmentFavoriteBinding
-import com.projects.recipeapp.details.DetailsViewModel
+import com.projects.recipeapp.ui.recipe.details.DetailsViewModel
+import com.projects.recipeapp.ui.recipe.details.DetailsViewModelFactory
 
 class FavouriteFragment : Fragment() {
 
     private lateinit var myAdapter: FavouriteRecyclerviewAdapter
     private lateinit var detailsViewModel: DetailsViewModel
-    lateinit var binding: FragmentFavoriteBinding
+    private lateinit var binding: FragmentFavoriteBinding
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        detailsViewModel = ViewModelProvider(this).get(DetailsViewModel::class.java)
+        val dataDao = RoomModule.getDatabase(requireContext()).dao()
+        val repository = MainRepository(dataDao)
+        val factory = DetailsViewModelFactory(repository)
+        detailsViewModel = ViewModelProvider(this, factory)[DetailsViewModel::class.java]
+
     }
 
     override fun onCreateView(
@@ -37,17 +39,21 @@ class FavouriteFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+
         myAdapter = FavouriteRecyclerviewAdapter(emptyList())
         binding.favouriteRecyclerView.apply {
-            layoutManager = GridLayoutManager(context, 2, GridLayoutManager.VERTICAL, false)
             adapter = myAdapter
         }
 
-        detailsViewModel.favourite.observe(viewLifecycleOwner) { meals ->
-
-            if (meals != null) {
-                myAdapter.updateList(meals)
+        detailsViewModel.observeSaveMeal().observe(viewLifecycleOwner) { meals ->
+            myAdapter.updateList(meals)
+            if (meals.isEmpty()) {
+                binding.favoutieEmptyTextView.visibility = View.VISIBLE
+            } else {
+                binding.favoutieEmptyTextView.visibility = View.GONE
             }
+        }
 
         }
     }

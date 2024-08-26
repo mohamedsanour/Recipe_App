@@ -21,5 +21,6 @@
     <string name="home">Home</string>
     <string name="type_meal_name">Type meal name...</string>
     <string name="area">Area</string>
-    <string name="no_favorites">No Favorites...</string>
+    <string name="no_favorites">No Favourites…</string>
+    <string name="instructions">instructions</string>
 </resources>

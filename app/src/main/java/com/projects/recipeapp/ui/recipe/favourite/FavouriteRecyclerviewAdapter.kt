@@ -1,4 +1,4 @@
-package com.projects.recipeapp.favourite
+package com.projects.recipeapp.ui.recipe.favourite
 
 import android.view.LayoutInflater
 import android.view.View
@@ -30,12 +30,12 @@ class FavouriteRecyclerviewAdapter(private var mList: List<MealDB>) :
             .placeholder(R.drawable.placeholder_image)
             .error(R.drawable.error_image)
 
-        if (!imageUrl.isNullOrEmpty()){
+        if (!imageUrl.isNullOrEmpty()) {
             Glide.with(holder.itemView.context)
                 .load(imageUrl as String)
                 .apply(requestOptions)
                 .into(holder.imageFavouriteMeal)
-        }else{
+        } else {
             holder.imageFavouriteMeal.setImageResource(R.drawable.placeholder_image)
         }
 
@@ -52,7 +52,7 @@ class FavouriteRecyclerviewAdapter(private var mList: List<MealDB>) :
 
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val imageFavouriteMeal: ImageView = itemView.findViewById(R.id.img_fav_meal)
-        val favouriteMeal : TextView = itemView.findViewById(R.id.favourite_meal_textview)
+        val favouriteMeal: TextView = itemView.findViewById(R.id.favourite_meal_textview)
 
     }
 
