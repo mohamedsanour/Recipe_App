@@ -42,4 +42,6 @@
     <string name="invalid_user">مستخدم غير موجود</string>
     <string name="mohamed_gomah">محمد جمعة</string>
     <string name="search">البحث</string>
+    <string name="instructions">تعليمات</string>
+    <string name="favorites">المفضلات</string>
 </resources>

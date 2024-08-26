@@ -11,37 +11,32 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import android.widget.PopupMenu
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.fragment.app.viewModels
-import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
-import com.projects.android8.myApp.data.source.remote.model.MealsByCategory
 import com.google.android.material.button.MaterialButton
-import com.projects.android8.myApp.data.source.remote.model.Meal
+import com.projects.android8.myApp.data.source.remote.model.MealsByCategory
 import com.projects.android8.myApp.data.source.remote.model.MealsByCategoryList
-import com.projects.recipeapp.AuthActivity
 import com.projects.recipeapp.R
 import com.projects.recipeapp.data.repository.UserRepository
 import com.projects.recipeapp.data.source.local.RoomDB
 import com.projects.recipeapp.databinding.FragmentHomeBinding
-import com.projects.recipeapp.ui.auth.AuthViewModel
-import com.projects.recipeapp.ui.auth.AuthViewModelFactory
+import com.projects.recipeapp.ui.auth.AuthActivity
+import com.projects.recipeapp.ui.auth.viewModel.AuthViewModel
+import com.projects.recipeapp.ui.auth.viewModel.AuthViewModelFactory
 import com.projects.recipeapp.util.PreferenceHelper
 import kotlinx.coroutines.launch
 
 
-class HomeFragment : Fragment()  {
-    private lateinit var binding : FragmentHomeBinding
-    private val homeViewModel : HomeViewModel by viewModels()
+class HomeFragment : Fragment() {
+    private lateinit var binding: FragmentHomeBinding
+    private val homeViewModel: HomeViewModel by viewModels()
     private lateinit var popularItemsAdapter: MostPopularAdapter
-    private lateinit var categoriesAdapter : CategoriesAdapter
+    private lateinit var categoriesAdapter: CategoriesAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,12 +47,13 @@ class HomeFragment : Fragment()  {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding =FragmentHomeBinding.inflate(inflater,container,false)
+        binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
 
         // Initialize AuthViewModel
         val userDao = RoomDB.getInstance(requireContext()).userDao()
@@ -66,6 +62,7 @@ class HomeFragment : Fragment()  {
         val authViewModel: AuthViewModel by viewModels { factory }
 
         // check if user is logged in and get his name by email and password
+        val tvName = binding.firstNameDisplayTextView
         val (email, password) = PreferenceHelper.getLoggedInUserEmailAndPassword(
             requireContext()
         ) ?: Pair("", "")
@@ -73,14 +70,15 @@ class HomeFragment : Fragment()  {
             lifecycleScope.launch {
                 val user = authViewModel.findUser(email, password)
                 user.observe(viewLifecycleOwner) {
-                    binding.firstNameDisplayTextView.text = it[0]?.firstName
+                    tvName.text = it[0]?.firstName
                 }
             }
         }
 
         //show popup menu
         binding.menuButton.setOnClickListener {
-            showMenu(it)
+
+           showMenu(it)
         }
 
         preparePopularItemRecyclerView()
@@ -97,14 +95,8 @@ class HomeFragment : Fragment()  {
         homeViewModel.getCategories()
         observeCategoriesLiveData()
 
-        binding.searchNavButton.setOnClickListener {
-            findNavController().navigate(R.id.action_homeFragment_to_searchFragment)
-        }
     }
 
-        binding.favoriteNavButton.setOnClickListener {
-            findNavController().navigate(R.id.action_homeFragment_to_favoriteFragment)
-        }
 
     private fun onRandomMealClick() {
         binding.imgRandomMeal.setOnClickListener {
@@ -128,8 +120,12 @@ class HomeFragment : Fragment()  {
     private fun onPopularItemClick() {
         popularItemsAdapter.setCommunicator(object : MostPopularAdapter.Communicator {
             override fun onItemClick(meal: MealsByCategory) {
-                Toast.makeText(context,"id = ${meal.idMeal}",Toast.LENGTH_SHORT).show()
-                findNavController().navigate(HomeFragmentDirections.actionHomeFragmentToRecipeDetailFragment(meal.idMeal))
+                Toast.makeText(context, "id = ${meal.idMeal}", Toast.LENGTH_SHORT).show()
+                findNavController().navigate(
+                    HomeFragmentDirections.actionHomeFragmentToRecipeDetailFragment(
+                        meal.idMeal
+                    )
+                )
             }
         })
     }
@@ -145,8 +141,10 @@ class HomeFragment : Fragment()  {
             popularItemsAdapter.setMeals(mealsList = mealList as MealsByCategoryList)
         }
     }
+
     private fun observerRandomMeal() {
-        homeViewModel.observeRandomMealLivedata().observe(viewLifecycleOwner
+        homeViewModel.observeRandomMealLivedata().observe(
+            viewLifecycleOwner
         ) { value ->
             Glide.with(this@HomeFragment)
                 .load(value.strMealThumb)
@@ -161,7 +159,8 @@ class HomeFragment : Fragment()  {
         popupMenu.setOnMenuItemClickListener { item: MenuItem ->
             when (item.itemId) {
                 R.id.item_about_creator -> {
-                    findNavController().navigate(R.id.action_homeFragment_to_aboutFragment)
+
+                   this@HomeFragment.findNavController().navigate(R.id.aboutFragment)
                     true
                 }
 
@@ -194,7 +193,6 @@ class HomeFragment : Fragment()  {
             Log.e("HomeFragment", "User is logged out")
             requireActivity().finish()
             startActivity(Intent(requireContext(), AuthActivity::class.java))
-
         }
 
         dialogBuilder.setCanceledOnTouchOutside(false)

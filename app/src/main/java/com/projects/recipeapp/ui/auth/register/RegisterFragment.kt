@@ -20,8 +20,8 @@ import com.projects.recipeapp.data.repository.UserRepository
 import com.projects.recipeapp.data.source.local.RoomDB
 import com.projects.recipeapp.data.source.local.UserEntity
 import com.projects.recipeapp.databinding.FragmentRegisterBinding
-import com.projects.recipeapp.ui.auth.AuthViewModel
-import com.projects.recipeapp.ui.auth.AuthViewModelFactory
+import com.projects.recipeapp.ui.auth.viewModel.AuthViewModel
+import com.projects.recipeapp.ui.auth.viewModel.AuthViewModelFactory
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 

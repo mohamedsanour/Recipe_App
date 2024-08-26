@@ -1,4 +1,4 @@
-package com.projects.recipeapp
+package com.projects.recipeapp.util
 
 import android.content.Intent
 import android.net.Uri

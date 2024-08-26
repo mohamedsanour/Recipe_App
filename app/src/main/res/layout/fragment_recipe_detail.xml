@@ -30,8 +30,7 @@
             <TextView
                 android:id="@+id/textView"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="area" />
+                android:layout_height="wrap_content" />
 
             <androidx.appcompat.widget.Toolbar
                 android:id="@+id/toolbar"
@@ -56,12 +55,13 @@
         android:layout_height="64dp"
         android:layout_gravity="bottom|end"
         android:layout_marginEnd="10dp"
-        android:background="trans"
+        android:background="@color/md_theme_background"
         android:importantForAccessibility="no"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_favourite"
         app:layout_anchor="@id/indicator_progress_bar"
-        app:layout_anchorGravity="bottom|end" />
+        app:layout_anchorGravity="bottom|end"
+        tools:ignore="ImageContrastCheck" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -87,7 +87,9 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:layout_marginEnd="5dp"
-                    android:src="@drawable/ic_category" />
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_category"
+                    tools:ignore="ImageContrastCheck" />
 
                 <TextView
                     android:id="@+id/category"
@@ -101,13 +103,14 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:layout_marginEnd="5dp"
+                    android:importantForAccessibility="no"
                     android:src="@drawable/ic_map" />
 
                 <TextView
+                    android:id="@+id/area"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:id="@+id/area"
                     android:textColor="@color/md_theme_onTertiaryContainer"
                     android:textStyle="bold" />
 
@@ -119,7 +122,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="5dp"
                 android:layout_marginTop="10dp"
-                android:text="instructions"
+                android:text="@string/instructions"
                 android:textColor="@color/black"
                 android:textSize="15sp"
                 android:textStyle="bold"
@@ -144,6 +147,7 @@
         android:layout_height="74dp"
         android:layout_gravity="bottom|center_horizontal"
         android:layout_marginBottom="10dp"
+        android:importantForAccessibility="no"
         android:src="@drawable/ic_youtube" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

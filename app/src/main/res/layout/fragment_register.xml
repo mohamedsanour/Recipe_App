@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/md_theme_primary"
     android:fitsSystemWindows="true"
-    tools:context=".AuthActivity">
+    tools:context=".ui.auth.AuthActivity">
 
     <com.airbnb.lottie.LottieAnimationView
         android:id="@+id/lottie_register_anim"

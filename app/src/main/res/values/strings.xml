@@ -42,6 +42,8 @@
     <string name="all_fields_must_be_filled">All Fields Must Be Filled</string>
     <string name="invalid_user">INVALID USER</string>
     <string name="search">Search</string>
+    <string name="instructions">instructions</string>
+    <string name="favorites">Favorites</string>
 
 
 </resources>

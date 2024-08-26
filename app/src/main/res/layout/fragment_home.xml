@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/md_theme_background"
     android:fitsSystemWindows="true"
-    tools:context=".data.home.HomeFragment">
+    tools:context=".ui.recipe.home.HomeFragment">
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/nested_scroll_view"
@@ -74,7 +74,7 @@
                                     android:paddingHorizontal="4dp"
                                     android:text="@string/welcome"
                                     android:textColor="@color/md_theme_primary"
-                                    android:textSize="24sp"
+                                    android:textSize="28sp"
                                     tools:ignore="TextContrastCheck" />
 
                                 <TextView
@@ -85,47 +85,15 @@
                                     android:layout_marginStart="4dp"
                                     android:fontFamily="@font/welcome_font"
                                     android:textColor="@color/md_theme_primary"
-                                    android:textSize="24sp" />
+                                    android:textSize="28sp" />
                             </LinearLayout>
 
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_gravity="center_vertical"
-                                android:layout_marginStart="28dp"
-                                android:layout_weight="2"
-                                android:orientation="horizontal">
-
-                                <ImageButton
-                                    android:id="@+id/favorite_nav_button"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_gravity="center_vertical"
-                                    android:layout_marginHorizontal="20dp"
-                                    android:background="@color/md_theme_background"
-                                    android:backgroundTint="@color/md_theme_background"
-                                    android:importantForAccessibility="no"
-                                    android:src="@drawable/ic_launcher_favorite_icon"
-                                    app:tint="@color/md_theme_error"
-                                    tools:ignore="TouchTargetSizeCheck" />
-
-                                <ImageButton
-                                    android:id="@+id/search_nav_button"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_gravity="center_vertical"
-                                    android:layout_marginHorizontal="4dp"
-                                    android:backgroundTint="@color/md_theme_background"
-                                    android:importantForAccessibility="no"
-                                    android:src="@drawable/magnifying_search_view_icon"
-                                    tools:ignore="TouchTargetSizeCheck,ImageContrastCheck" />
-
-                            </LinearLayout>
 
                             <ImageButton
                                 android:id="@+id/menu_button"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:layout_weight="1"
                                 android:backgroundTint="@color/md_theme_background"
                                 android:importantForAccessibility="no"
                                 android:src="@drawable/menu_more_vertical_icon"
@@ -186,6 +154,8 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="16dp"
+                            android:orientation="horizontal"
+                            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/tv_over_pup_items"
                             tools:ignore="SpeakableTextPresentCheck"
@@ -222,6 +192,8 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:scrollbars="none"
+                                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                                app:spanCount="3"
                                 tools:itemCount="1"
                                 tools:listitem="@layout/category_items" />
                         </androidx.cardview.widget.CardView>

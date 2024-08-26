@@ -6,7 +6,7 @@ import com.projects.recipeapp.data.source.local.UserDao
 import com.projects.recipeapp.data.source.local.UserEntity
 
 class UserRepository(private val userDao: UserDao) {
-    val allUsers: LiveData<List<UserEntity>> = userDao.getAllUsers()
+
     suspend fun insert(user: UserEntity) {
         Log.e("TAG", "before insert: repository ")
         userDao.insertUser(user)

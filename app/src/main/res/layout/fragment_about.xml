@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/md_theme_background"
     android:fitsSystemWindows="true"
-    tools:context=".AboutFragment">
+    tools:context=".util.AboutFragment">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/about_toolbar"

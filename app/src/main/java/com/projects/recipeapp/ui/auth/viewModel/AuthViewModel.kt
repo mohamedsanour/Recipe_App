@@ -1,4 +1,4 @@
-package com.projects.recipeapp.ui.auth
+package com.projects.recipeapp.ui.auth.viewModel
 
 import android.util.Log
 import androidx.lifecycle.LiveData

@@ -19,34 +19,36 @@ class HomeViewModel : ViewModel() {
     private val repository = MainRepository()
     private val _recipes = MutableLiveData<MealList>()
 
-    fun getRandomMeal(){
-        viewModelScope.launch (Dispatchers.IO){
+    fun getRandomMeal() {
+        viewModelScope.launch(Dispatchers.IO) {
             val recipes = repository.getRecipe()
             _recipes.postValue(recipes)
         }
     }
 
 
-    fun getPopularItems(){
-        viewModelScope.launch (Dispatchers.IO){
+    fun getPopularItems() {
+        viewModelScope.launch(Dispatchers.IO) {
             val recipes = repository.getPopularItems("SeaFood")
             popularItemsLiveData.postValue(recipes)
         }
     }
 
-    fun getCategories(){
-        viewModelScope.launch (Dispatchers.IO){
+    fun getCategories() {
+        viewModelScope.launch(Dispatchers.IO) {
             val recipes = repository.getCategories()
             categoriesLiveData.postValue(recipes)
         }
     }
 
-    fun observeRandomMealLivedata() : LiveData<Meal> {
+    fun observeRandomMealLivedata(): LiveData<Meal> {
         return randomMealLiveData
     }
+
     fun observePopularItemsLiveData(): LiveData<MealsByCategoryList> {
         return popularItemsLiveData
     }
+
     fun observeCategoriesLiveData(): LiveData<CategoryList> {
         return categoriesLiveData
     }

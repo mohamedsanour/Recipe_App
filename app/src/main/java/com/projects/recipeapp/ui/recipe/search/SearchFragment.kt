@@ -7,7 +7,6 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
 import com.projects.recipeapp.databinding.FragmentSearchBinding
 
@@ -15,9 +14,9 @@ class SearchFragment : Fragment() {
     private lateinit var myAdapter: MealRecyclerAdapter
     private lateinit var binding: FragmentSearchBinding
     private val searchViewModel: SearchViewModel by viewModels()
-    private lateinit var mealId : String
-    private lateinit var mealStr :String
-    private lateinit var mealThumb : String
+    private lateinit var mealId: String
+    private lateinit var mealStr: String
+    private lateinit var mealThumb: String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,9 +34,6 @@ class SearchFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.iconBack.setOnClickListener {
-            findNavController().navigateUp()
-        }
         onSearchClick()
         observeSearchLiveData()
     }
@@ -50,12 +46,13 @@ class SearchFragment : Fragment() {
 
     private fun observeSearchLiveData() {
         searchViewModel.observeSearchLiveData()
-            .observe(viewLifecycleOwner
-            ) { t ->
-                if (t == null) {
+            .observe(
+                viewLifecycleOwner
+            ) {
+                if (it == null) {
                     Toast.makeText(context, "No such a meal", Toast.LENGTH_SHORT).show()
                 } else {
-                    val meal = t.meals.firstOrNull()
+                    val meal = it.meals.firstOrNull()
                     binding.apply {
 
                         mealId = meal?.idMeal ?: ""

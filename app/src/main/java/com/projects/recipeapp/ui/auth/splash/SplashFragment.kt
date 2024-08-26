@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.projects.recipeapp.R
-import com.projects.recipeapp.RecipeActivity
+import com.projects.recipeapp.ui.recipe.RecipeActivity
 import com.projects.recipeapp.databinding.FragmentSplashBinding
 import com.projects.recipeapp.util.PreferenceHelper
 

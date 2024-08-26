@@ -1,4 +1,4 @@
-package com.projects.recipeapp.ui.auth
+package com.projects.recipeapp.ui.auth.viewModel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
