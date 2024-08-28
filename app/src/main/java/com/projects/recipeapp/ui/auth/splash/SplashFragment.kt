@@ -30,12 +30,12 @@ class SplashFragment : Fragment() {
 
                 if (PreferenceHelper.isLoggedOut(requireContext())) {
                     PreferenceHelper.setLoggedOut(requireContext(), false)
-                    findNavController().navigate(R.id.action_splashFragment_to_loginFragment)
+                    findNavController().navigate(R.id.action_splashFragment_to_checkNetworkFragment)
                 } else if (PreferenceHelper.isLoggedIn(requireContext())) {
                     requireActivity().finish()
                     startActivity(Intent(requireContext(), RecipeActivity::class.java))
                 } else {
-                    findNavController().navigate(R.id.action_splashFragment_to_loginFragment)
+                    findNavController().navigate(R.id.action_splashFragment_to_checkNetworkFragment)
                 }
             }
 

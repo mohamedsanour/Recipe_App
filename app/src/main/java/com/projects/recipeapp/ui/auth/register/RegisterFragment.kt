@@ -87,7 +87,7 @@ class RegisterFragment : Fragment() {
 
                         Log.e(REGISTERED, " Registration Success")
 
-                        delay(1000)
+                        delay(500)
 
                         showSuccessDialog()
 

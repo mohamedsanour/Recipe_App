@@ -45,4 +45,7 @@
     <string name="instructions">instructions</string>
     <string name="favorites">Favorites</string>
     <string name="no_favorites">No Favourites…</string>
+    <string name="retry">Retry</string>
+
+
 </resources>

@@ -45,4 +45,5 @@
     <string name="instructions">تعليمات</string>
     <string name="favorites">المفضلات</string>
     <string name="no_favorites">لا يوجد مفضلات</string>
+    <string name="retry">حاول مرة اخرى</string>
 </resources>
